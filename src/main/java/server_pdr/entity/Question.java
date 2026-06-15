@@ -45,4 +45,15 @@ public class Question {
     public void setImage_path(String image_path) {
         this.image_path = image_path;
     }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName() +
+                "[" +
+                "id: " + id +
+                ", tid: " + tid +
+                ", description: " + description +
+                ", image_path: " + image_path +
+                "]";
+    }
 }

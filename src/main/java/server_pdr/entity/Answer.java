@@ -46,4 +46,15 @@ public class Answer {
     public void setCorrect(boolean is_correct) {
         this.is_correct = is_correct;
     }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName() +
+                "[" +
+                "id: " + id +
+                ", qid: " + qid +
+                ", text: " + text +
+                ", is_correct: " + is_correct +
+                "]";
+    }
 }
