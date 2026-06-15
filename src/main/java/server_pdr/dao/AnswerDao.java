@@ -12,10 +12,13 @@ import java.util.Optional;
 @RegisterBeanMapper(Answer.class)
 public interface AnswerDao {
     @SqlQuery("SELECT * FROM answer WHERE id = :id")
-    Optional<Answer> get_by_id(@Bind("id") int id);
+    Optional<Answer> find_by_id(@Bind("id") int id);
 
     @SqlQuery("SELECT * FROM answer WHERE qid = :question_id")
-    List<Answer> get_by_question_id(@Bind("question_id") int question_id);
+    List<Answer> find_by_question_id(@Bind("question_id") int question_id);
+
+    @SqlQuery("SELECT * FROM answer")
+    List<Answer> find_all();
 
     @SqlUpdate("INSERT INTO answer (qid, text, is_correct) VALUES (:question_id, :text, :is_correct)")
     void insert(@Bind("question_id") int question_id, @Bind("text") String text, @Bind("is_correct") boolean is_correct);

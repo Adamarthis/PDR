@@ -39,11 +39,11 @@ public class Answer {
         this.text = text;
     }
 
-    public boolean isCorrect() {
+    public boolean isIs_correct() {
         return is_correct;
     }
 
-    public void setCorrect(boolean is_correct) {
+    public void setIs_correct(boolean is_correct) {
         this.is_correct = is_correct;
     }
 

@@ -13,10 +13,13 @@ import java.util.Optional;
 @RegisterBeanMapper(Question.class)
 public interface QuestionDao {
     @SqlQuery("SELECT * FROM question WHERE id = :id")
-    Optional<Question> get_by_id(@Bind("id") int id);
+    Optional<Question> find_by_id(@Bind("id") int id);
 
     @SqlQuery("SELECT * FROM question WHERE tid = :theme_id")
-    List<Question> get_by_theme_id(@Bind("theme_id") int theme_id);
+    List<Question> find_by_theme_id(@Bind("theme_id") int theme_id);
+
+    @SqlQuery("SELECT * FROM question")
+    List<Question> find_all();
 
     @SqlUpdate("INSERT INTO question (tid, description, image_path) VALUES (:theme_id, :description, :image_path)")
     void insert(@Bind("theme_id") int theme_id, @Bind("description") String description, @Bind("image_path") String image_path);

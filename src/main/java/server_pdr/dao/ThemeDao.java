@@ -14,7 +14,16 @@ import java.util.Optional;
 @RegisterBeanMapper(Theme.class)
 public interface ThemeDao {
     @SqlQuery("SELECT * FROM theme WHERE id = :id")
-    Optional<Theme> get_by_id(@Bind("id") int id);
+    Optional<Theme> find_by_id(@Bind("id") int id);
+
+    @SqlQuery("SELECT * FROM theme WHERE description = :description")
+    Optional<Theme> find_by_description(@Bind("description") String description);
+
+    @SqlQuery("SELECT * FROM theme WHERE description LIKE CONCAT('%', :sub, '%')")
+    Optional<Theme> find_by_similar_description(@Bind("sub") String sub);
+
+    @SqlQuery("SELECT * FROM theme")
+    List<Theme> find_all();
 
     @SqlUpdate("INSERT INTO theme (description) VALUES (:description)")
     void insert(@Bind("description") String description);
