@@ -1,0 +1,26 @@
+package server_pdr.dao;
+
+import org.jdbi.v3.sqlobject.config.RegisterBeanMapper;
+import org.jdbi.v3.sqlobject.customizer.Bind;
+import org.jdbi.v3.sqlobject.statement.SqlQuery;
+import org.jdbi.v3.sqlobject.statement.SqlUpdate;
+import server_pdr.entity.Answer;
+import server_pdr.entity.Question;
+
+import java.util.List;
+import java.util.Optional;
+
+@RegisterBeanMapper(Question.class)
+public interface QuestionDao {
+    @SqlQuery("SELECT * FROM question WHERE id = :id")
+    Optional<Question> get_by_id(@Bind("id") int id);
+
+    @SqlQuery("SELECT * FROM question WHERE tid = :theme_id")
+    List<Question> get_by_theme_id(@Bind("theme_id") int theme_id);
+
+    @SqlUpdate("INSERT INTO question (tid, description, image_path) VALUES (:theme_id, :description, :image_path)")
+    void insert(@Bind("theme_id") int theme_id, @Bind("description") String description, @Bind("image_path") String image_path);
+
+    @SqlUpdate("DELETE FROM question WHERE id = :id")
+    int delete_by_id(@Bind("id") int id);
+}
