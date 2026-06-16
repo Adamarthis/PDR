@@ -1,4 +1,4 @@
-config.properties
+database_config.properties
 
 target/
 !.mvn/wrapper/maven-wrapper.jar

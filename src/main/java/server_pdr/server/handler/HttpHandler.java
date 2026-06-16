@@ -1,4 +1,4 @@
-package server_pdr.handler;
+package server_pdr.server.handler;
 
 import io.netty.buffer.Unpooled;
 import io.netty.channel.ChannelFutureListener;
@@ -7,8 +7,8 @@ import io.netty.channel.SimpleChannelInboundHandler;
 import io.netty.handler.codec.http.*;
 import io.netty.util.CharsetUtil;
 import org.jdbi.v3.core.Jdbi;
-import server_pdr.dao.QuestionDao;
-import server_pdr.entity.Question;
+import server_pdr.database.dao.QuestionDao;
+import server_pdr.database.entity.Question;
 import server_pdr.transaction.TransactionHandler;
 
 import java.util.List;

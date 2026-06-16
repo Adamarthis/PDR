@@ -1,6 +1,5 @@
 package server_pdr;
 
-import com.mysql.cj.conf.ConnectionUrlParser.Pair;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.*;
 import io.netty.channel.nio.NioIoHandler;
@@ -11,17 +10,17 @@ import io.netty.handler.codec.http.HttpServerCodec;
 
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.sqlobject.SqlObjectPlugin;
-import server_pdr.config.ServerConfig;
-import server_pdr.dao.QuestionDao;
-import server_pdr.entity.Question;
-import server_pdr.handler.HttpHandler;
+import server_pdr.configs.DatabaseConfig;
+import server_pdr.database.dao.QuestionDao;
+import server_pdr.database.entity.Question;
+import server_pdr.server.handler.HttpHandler;
 import server_pdr.transaction.TransactionHandler;
 import server_pdr.transaction.transactions.TestTransaction;
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
-        Jdbi jdbi = Jdbi.create(ServerConfig.getDbUrl(), ServerConfig.getDbUser(), ServerConfig.getDbPassword());
+        Jdbi jdbi = Jdbi.create(DatabaseConfig.getDbUrl(), DatabaseConfig.getDbUser(), DatabaseConfig.getDbPassword());
         jdbi.installPlugin(new SqlObjectPlugin());
 
         TransactionHandler handler = new TransactionHandler();

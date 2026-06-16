@@ -1,15 +1,15 @@
-package server_pdr.config;
+package server_pdr.configs;
 
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-public class ServerConfig {
+public class DatabaseConfig {
     private static final Properties properties = new Properties();
 
     static {
-        try (InputStream input = new FileInputStream("config.properties")) {
+        try (InputStream input = new FileInputStream("database_config.properties")) {
             properties.load(input);
         } catch (IOException ex) {
             System.err.println(ex.getMessage());

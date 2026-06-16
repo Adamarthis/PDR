@@ -1,12 +1,10 @@
-package server_pdr.dao;
+package server_pdr.database.dao;
 
 import org.jdbi.v3.sqlobject.config.RegisterBeanMapper;
 import org.jdbi.v3.sqlobject.customizer.Bind;
 import org.jdbi.v3.sqlobject.statement.SqlQuery;
 import org.jdbi.v3.sqlobject.statement.SqlUpdate;
-import server_pdr.entity.Answer;
-import server_pdr.entity.Question;
-import server_pdr.entity.Theme;
+import server_pdr.database.entity.Theme;
 
 import java.util.List;
 import java.util.Optional;

@@ -1,4 +1,4 @@
-package server_pdr.entity;
+package server_pdr.database.entity;
 
 public class Theme {
     private int id;
