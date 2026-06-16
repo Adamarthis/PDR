@@ -1,5 +1,6 @@
 package server_pdr.transaction.check;
 
+import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.database.dao.QuestionDao;
@@ -17,7 +18,7 @@ public class QuestionExistsCheck implements Executable {
     }
 
     @Override
-    public FullHttpResponse execute(HashMap<String, String> params) {
+    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
         if (!params.containsKey("qid")) {
             System.out.println("КЛЮЧА qid НЕ СУЩЕСТВУЕТ!");
             return null;

@@ -1,5 +1,6 @@
 package server_pdr.transaction.transactions;
 
+import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.transaction.AbstractTransaction;
@@ -17,7 +18,7 @@ public class TestTransaction extends AbstractTransaction {
     }
 
     @Override
-    public FullHttpResponse execute(HashMap<String, String> params) {
+    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
         System.out.println(val + "\n" + params);
 
         return null;

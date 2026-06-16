@@ -27,7 +27,7 @@ public class HttpHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
         final String method = request.method().toString();
         final String path = request.uri();
 
-        handler.execute(method, path);
+        handler.execute(method, path, request);
 
         List<Question> questions = jdbi.withExtension(QuestionDao.class, QuestionDao::find_all);
 

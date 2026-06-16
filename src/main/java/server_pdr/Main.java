@@ -31,7 +31,7 @@ public class Main {
         handler.register("GET", "/answer/{tid}/{qid}/{aid}", new TestTransaction(jdbi, "Hello, Vlad! 4"));
         handler.register("GET", "/image/{image_path}", new TestTransaction(jdbi, "Hello, Vlad! 5"));
 
-        handler.execute("GET", "/question/101/123");
+        //handler.execute("GET", "/question/101/123", null);
 
         List<Question> questions = jdbi.withExtension(QuestionDao.class, QuestionDao::find_all);
 
