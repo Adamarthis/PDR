@@ -9,13 +9,16 @@ import io.netty.util.CharsetUtil;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.dao.QuestionDao;
 import server_pdr.entity.Question;
+import server_pdr.transaction.TransactionHandler;
 
 import java.util.List;
 
 public class HttpHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
+    private final TransactionHandler handler;
     private final Jdbi jdbi;
 
-    public HttpHandler(Jdbi jdbi) {
+    public HttpHandler(TransactionHandler handler, Jdbi jdbi) {
+        this.handler = handler;
         this.jdbi = jdbi;
     }
 
@@ -24,13 +27,14 @@ public class HttpHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
         final String method = request.method().toString();
         final String path = request.uri();
 
+        handler.execute(method, path);
+
         List<Question> questions = jdbi.withExtension(QuestionDao.class, QuestionDao::find_all);
 
         StringBuilder builder = new StringBuilder();
 
         for (Question question : questions) {
             builder.append(question).append("\n");
-            System.out.println(question);
         }
 
         FullHttpResponse response = new DefaultFullHttpResponse(
