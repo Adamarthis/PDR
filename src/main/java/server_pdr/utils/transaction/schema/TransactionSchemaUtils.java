@@ -1,8 +1,7 @@
 package server_pdr.utils.transaction.schema;
 
-import com.mysql.cj.conf.ConnectionUrlParser.Pair;
 import server_pdr.transaction.schema.StringType;
-import server_pdr.transaction.schema.TransactionSchema;
+import server_pdr.utils.pair.Pair;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,7 +35,7 @@ public class TransactionSchemaUtils {
         }
 
         for (int i = 0; i < values.length; i++) {
-            if (!StringType.similar(values[i], schema.get(i).left, schema.get(i).right)) {
+            if (!StringType.similar(values[i], schema.get(i).first(), schema.get(i).second())) {
                 return false;
             }
         }
@@ -48,8 +47,8 @@ public class TransactionSchemaUtils {
         HashMap<String, String> params = new HashMap<>();
 
         for (int i = 0; i < values.length; i++) {
-            if (schema.get(i).right == StringType.PARAM) {
-                params.put(schema.get(i).left, values[i]);
+            if (schema.get(i).second() == StringType.PARAM) {
+                params.put(schema.get(i).first(), values[i]);
             }
         }
 

@@ -27,12 +27,12 @@ public class Main {
     public static void main(String[] args) throws InterruptedException {
         Jdbi jdbi = Jdbi.create(DatabaseConfig.getDbUrl(), DatabaseConfig.getDbUser(), DatabaseConfig.getDbPassword());
         jdbi.installPlugin(new SqlObjectPlugin());
-
         TransactionHandler handler = new TransactionHandler();
         handler.register("GET", "/theme/{tid}", new GetThemeTransaction(jdbi));
         handler.register("GET", "/question/{qid}", new GetQuestionTransaction(jdbi));
         handler.register("GET", "/answer/{aid}", new GetAnswerTransaction(jdbi));
         handler.register("GET", "/image/{image_name}", new GetImageTransaction(FileUtils.allowed_directory, "images/"));
+
 
         EventLoopGroup bossGroup = new MultiThreadIoEventLoopGroup(1, NioIoHandler.newFactory());
         EventLoopGroup workerGroup = new MultiThreadIoEventLoopGroup(NioIoHandler.newFactory());

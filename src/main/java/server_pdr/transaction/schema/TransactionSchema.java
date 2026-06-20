@@ -1,7 +1,7 @@
 package server_pdr.transaction.schema;
 
-import com.mysql.cj.conf.ConnectionUrlParser.Pair;
 import server_pdr.transaction.ITransaction;
+import server_pdr.utils.pair.Pair;
 
 import java.util.List;
 
