@@ -1,0 +1,40 @@
+package server_pdr.transaction.transactions;
+
+import io.netty.handler.codec.http.FullHttpRequest;
+import io.netty.handler.codec.http.FullHttpResponse;
+import org.jdbi.v3.core.Jdbi;
+import server_pdr.database.dao.ThemeDao;
+import server_pdr.database.entity.Theme;
+import server_pdr.transaction.AbstractTransaction;
+import server_pdr.transaction.check.IntegerValidator;
+import server_pdr.utils.http.response.HttpResponseUtils;
+import server_pdr.utils.json.JsonUtils;
+
+import java.util.HashMap;
+import java.util.Optional;
+
+public class GetThemeTransaction extends AbstractTransaction {
+    private final Jdbi jdbi;
+
+    public GetThemeTransaction(Jdbi jdbi) {
+        this.jdbi = jdbi;
+
+        super.checks.add(new IntegerValidator("tid"));
+    }
+
+    @Override
+    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
+        int tid = Integer.parseInt(params.get("tid"));
+
+        Optional<Theme> raw_theme = jdbi.withExtension(ThemeDao.class, dao->dao.find_by_id(tid));
+
+        if (raw_theme.isPresent()) {
+            Theme theme = raw_theme.get();
+
+            return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(theme), HttpResponseUtils.JSON);
+        }
+        else {
+            return HttpResponseUtils.createNotFoundResponse("Theme is not found");
+        }
+    }
+}

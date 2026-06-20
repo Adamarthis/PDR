@@ -11,12 +11,17 @@ import io.netty.handler.codec.http.HttpServerCodec;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.sqlobject.SqlObjectPlugin;
 import server_pdr.configs.DatabaseConfig;
-import server_pdr.database.dao.QuestionDao;
-import server_pdr.database.entity.Question;
 import server_pdr.server.handler.HttpHandler;
+import server_pdr.transaction.Executable;
 import server_pdr.transaction.TransactionHandler;
-import server_pdr.transaction.transactions.TestTransaction;
-import java.util.List;
+import server_pdr.transaction.check.AbsolutePathCheck;
+import server_pdr.transaction.transactions.GetAnswerTransaction;
+import server_pdr.transaction.transactions.GetImageTransaction;
+import server_pdr.transaction.transactions.GetQuestionTransaction;
+import server_pdr.transaction.transactions.GetThemeTransaction;
+import server_pdr.utils.file.FileUtils;
+
+import java.util.HashMap;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
@@ -24,20 +29,10 @@ public class Main {
         jdbi.installPlugin(new SqlObjectPlugin());
 
         TransactionHandler handler = new TransactionHandler();
-
-        handler.register("GET", "/client/register/{login}/{password}", new TestTransaction(jdbi, "Hello, Vlad! 1"));
-        handler.register("GET", "/question/{tid}/{qid}", new TestTransaction(jdbi, "Hello, Vlad! 2"));
-        handler.register("GET", "/theme/{tid}", new TestTransaction(jdbi, "Hello, Vlad! 3"));
-        handler.register("GET", "/answer/{tid}/{qid}/{aid}", new TestTransaction(jdbi, "Hello, Vlad! 4"));
-        handler.register("GET", "/image/{image_path}", new TestTransaction(jdbi, "Hello, Vlad! 5"));
-
-        //handler.execute("GET", "/question/101/123", null);
-
-        List<Question> questions = jdbi.withExtension(QuestionDao.class, QuestionDao::find_all);
-
-        for (Question question : questions) {
-            System.out.println(question);
-        }
+        handler.register("GET", "/theme/{tid}", new GetThemeTransaction(jdbi));
+        handler.register("GET", "/question/{qid}", new GetQuestionTransaction(jdbi));
+        handler.register("GET", "/answer/{aid}", new GetAnswerTransaction(jdbi));
+        handler.register("GET", "/image/{image_name}", new GetImageTransaction(FileUtils.allowed_directory, "images/"));
 
         EventLoopGroup bossGroup = new MultiThreadIoEventLoopGroup(1, NioIoHandler.newFactory());
         EventLoopGroup workerGroup = new MultiThreadIoEventLoopGroup(NioIoHandler.newFactory());
@@ -54,7 +49,7 @@ public class Main {
 
                         p.addLast(new HttpObjectAggregator(512 * 1024));
 
-                        p.addLast(new HttpHandler(handler, jdbi));
+                        p.addLast(new HttpHandler(handler));
                     }
                 });
 
