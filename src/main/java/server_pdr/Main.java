@@ -1,5 +1,6 @@
 package server_pdr;
 
+import io.jsonwebtoken.Jwts;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.*;
 import io.netty.channel.nio.NioIoHandler;
@@ -12,19 +13,30 @@ import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.sqlobject.SqlObjectPlugin;
 import server_pdr.configs.DatabaseConfig;
 import server_pdr.server.handler.HttpHandler;
-import server_pdr.transaction.Executable;
 import server_pdr.transaction.TransactionHandler;
-import server_pdr.transaction.check.AbsolutePathCheck;
 import server_pdr.transaction.transactions.GetAnswerTransaction;
 import server_pdr.transaction.transactions.GetImageTransaction;
 import server_pdr.transaction.transactions.GetQuestionTransaction;
 import server_pdr.transaction.transactions.GetThemeTransaction;
 import server_pdr.utils.file.FileUtils;
 
-import java.util.HashMap;
+import javax.crypto.SecretKey;
+import java.util.Date;
 
 public class Main {
+    public static final SecretKey key = Jwts.SIG.HS256.key().build();
+
     public static void main(String[] args) throws InterruptedException {
+        String token = Jwts.builder()
+                .subject("101") //айди аккаунта
+                .issuedAt(new Date()) //когда выдали
+                .expiration(new Date(System.currentTimeMillis() + 60000)) //когда умрёт
+                .claim("role", "admin") //роль
+                .signWith(key) //подпись ключом
+                .compact(); //создать токен
+
+        System.out.println(token); //вывод токена
+
         Jdbi jdbi = Jdbi.create(DatabaseConfig.getDbUrl(), DatabaseConfig.getDbUser(), DatabaseConfig.getDbPassword());
         jdbi.installPlugin(new SqlObjectPlugin());
         TransactionHandler handler = new TransactionHandler();

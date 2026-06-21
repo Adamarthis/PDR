@@ -51,6 +51,14 @@ public class HttpResponseUtils {
     }
 
     public static FullHttpResponse createNotFoundResponse(String body) {
-        return createTextResponse(404, "NotFound", "{\"message\": \"" + body + "\"}", HttpResponseUtils.JSON);
+        return createTextResponse(404, "Not Found", "{\"message\": \"" + body + "\"}", HttpResponseUtils.JSON);
+    }
+
+    public static FullHttpResponse createAccessDeniedResponse(String body) {
+        return createTextResponse(403, "Access Denied", "{\"message\": \"" + body + "\"}", HttpResponseUtils.JSON);
+    }
+
+    public static FullHttpResponse createUnauthorizedResponse(String body) {
+        return createTextResponse(401, "Unauthorized", "{\"message\": \"" + body + "\"}", HttpResponseUtils.JSON);
     }
 }

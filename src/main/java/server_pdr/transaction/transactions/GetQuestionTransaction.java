@@ -3,10 +3,12 @@ package server_pdr.transaction.transactions;
 import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
 import org.jdbi.v3.core.Jdbi;
+import server_pdr.Main;
 import server_pdr.database.dao.QuestionDao;
 import server_pdr.database.entity.Question;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.IntegerValidator;
+import server_pdr.transaction.check.JWTAccessCheck;
 import server_pdr.utils.http.response.HttpResponseUtils;
 import server_pdr.utils.json.JsonUtils;
 
@@ -20,6 +22,7 @@ public class GetQuestionTransaction extends AbstractTransaction {
         this.jdbi = jdbi;
 
         super.checks.add(new IntegerValidator("qid"));
+        super.checks.add(new JWTAccessCheck(Main.key));
     }
 
     @Override
