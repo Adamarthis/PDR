@@ -9,6 +9,7 @@ import server_pdr.database.entity.Question;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.IntegerValidator;
 import server_pdr.transaction.check.JWTAccessCheck;
+import server_pdr.transaction.check.SessionAccessCheck;
 import server_pdr.utils.http.response.HttpResponseUtils;
 import server_pdr.utils.json.JsonUtils;
 
@@ -22,6 +23,7 @@ public class GetQuestionTransaction extends AbstractTransaction {
         this.jdbi = jdbi;
 
         super.addCheck(new IntegerValidator("qid"));
+        //super.addCheck(new SessionAccessCheck(jdbi));
         super.addCheck(new JWTAccessCheck(Main.key));
     }
 

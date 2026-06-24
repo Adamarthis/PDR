@@ -12,15 +12,15 @@ import io.netty.handler.codec.http.HttpServerCodec;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.sqlobject.SqlObjectPlugin;
 import server_pdr.configs.DatabaseConfig;
+import server_pdr.database.dao.SessionDao;
+import server_pdr.database.entity.Session;
 import server_pdr.server.handler.HttpHandler;
 import server_pdr.transaction.TransactionHandler;
-import server_pdr.transaction.transactions.GetAnswerTransaction;
-import server_pdr.transaction.transactions.GetImageTransaction;
-import server_pdr.transaction.transactions.GetQuestionTransaction;
-import server_pdr.transaction.transactions.GetThemeTransaction;
+import server_pdr.transaction.transactions.*;
 import server_pdr.utils.file.FileUtils;
 
 import javax.crypto.SecretKey;
+import java.time.Instant;
 import java.util.Date;
 
 public class Main {
@@ -44,7 +44,9 @@ public class Main {
         handler.register("GET", "/question/{qid}", new GetQuestionTransaction(jdbi));
         handler.register("GET", "/answer/{aid}", new GetAnswerTransaction(jdbi));
         handler.register("GET", "/image/{image_name}", new GetImageTransaction(FileUtils.allowed_directory, "images/"));
+        handler.register("GET", "/refresh", new GetRefreshTransaction(jdbi, 60, key));
 
+        jdbi.useExtension(SessionDao.class, dao -> dao.insert("12321", 1, "admin", Instant.now(), Instant.now().plusSeconds(120), false));
 
         EventLoopGroup bossGroup = new MultiThreadIoEventLoopGroup(1, NioIoHandler.newFactory());
         EventLoopGroup workerGroup = new MultiThreadIoEventLoopGroup(NioIoHandler.newFactory());
