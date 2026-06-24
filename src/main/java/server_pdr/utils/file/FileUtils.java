@@ -1,46 +1,46 @@
 package server_pdr.utils.file;
 
 import java.io.IOException;
-import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.regex.Pattern;
 
 public class FileUtils {
+    private static final Pattern SAFE_FILENAME =
+            Pattern.compile("^[a-zA-Z0-9_\\-]{1,128}\\.(png|jpg|jpeg)$");
     public static final String allowed_directory;
+    private static final Path ALLOWED_DIR_PATH;
 
     static {
         try {
-            Path base = Paths.get("images/");
+            // "images/"? test
+            Path base = Paths.get("images").toAbsolutePath().normalize();
             if (!Files.exists(base)) {
                 Files.createDirectories(base);
             }
-            allowed_directory = base.toAbsolutePath().normalize().toString();
+            ALLOWED_DIR_PATH = base.toRealPath(LinkOption.NOFOLLOW_LINKS);
+            allowed_directory = ALLOWED_DIR_PATH.toString();
         } catch (IOException e) {
-            throw new ExceptionInInitializerError("Failed to init base directory/: " + e.getMessage());
+            throw new ExceptionInInitializerError("Failed to init image directory: " + e.getMessage());
         }
     }
 
+    // remove file_path
     public static byte[] getBytes(String file_path, String file_name) throws IOException {
-        if (file_name == null || file_name.contains("..") || file_name.contains("/") || file_name.contains("\\")) {
-            throw new SecurityException("Dangerous file name detected.");
+        if (file_name == null || !SAFE_FILENAME.matcher(file_name).matches()) {
+            throw new SecurityException("Invalid file name");
         }
 
-        Path targetPath = Paths.get(file_path, file_name).toAbsolutePath().normalize();
+        Path resolved = ALLOWED_DIR_PATH
+                .resolve(file_name)
+                .toRealPath(LinkOption.NOFOLLOW_LINKS);
 
-        Path realTargetPath;
-        try {
-            realTargetPath = targetPath.toRealPath(LinkOption.NOFOLLOW_LINKS);
-        } catch (IOException e) {
-            throw new FileNotFoundException("Requested file does not exist: " + file_name);
+        if (!resolved.startsWith(ALLOWED_DIR_PATH)) {
+            throw new SecurityException("Path traversal blocked");
         }
 
-        Path allowedPath = Paths.get(allowed_directory);
-        if (!realTargetPath.startsWith(allowedPath)) {
-            throw new SecurityException("Directory traversal blocked");
-        }
-
-        return Files.readAllBytes(realTargetPath);
+        return Files.readAllBytes(resolved);
     }
 }
