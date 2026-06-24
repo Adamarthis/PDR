@@ -10,10 +10,11 @@ import java.nio.file.Paths;
 import java.util.HashMap;
 
 public class AbsolutePathCheck implements Executable {
-    private final String allowed_dir, dir, field;
+    private final String dir, field;
+    private final Path allowedDir;
 
     public AbsolutePathCheck(String allowed_dir, String dir, String field) {
-        this.allowed_dir = allowed_dir;
+        this.allowedDir = Paths.get(allowed_dir).toAbsolutePath().normalize();
         this.dir = dir;
         this.field = field;
     }
@@ -22,15 +23,16 @@ public class AbsolutePathCheck implements Executable {
     public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
         String name = params.get(field);
 
-        Path path = Paths.get(dir, name).toAbsolutePath().normalize();
+        if (name == null || name.contains("..") || name.contains("/") || name.contains("\\")) {
+            return HttpResponseUtils.createNotFoundResponse("Invalid file requested");
+        }
 
-        System.out.println(path + " " + allowed_dir);
+        Path targetPath = Paths.get(dir, name).toAbsolutePath().normalize();
 
-        if (path.toString().startsWith(allowed_dir)) {
+        if (targetPath.startsWith(allowedDir)) {
             return null;
         }
-        else {
-            return HttpResponseUtils.createNotFoundResponse("Path is dangerous");
-        }
+
+        return HttpResponseUtils.createNotFoundResponse("Access denied");
     }
 }
