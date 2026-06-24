@@ -19,7 +19,7 @@ public class GetAnswerTransaction extends AbstractTransaction {
     public GetAnswerTransaction(Jdbi jdbi) {
         this.jdbi = jdbi;
 
-        super.checks.add(new IntegerValidator("aid"));
+        super.addCheck(new IntegerValidator("aid"));
     }
 
     @Override

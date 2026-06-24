@@ -19,7 +19,7 @@ public class GetThemeTransaction extends AbstractTransaction {
     public GetThemeTransaction(Jdbi jdbi) {
         this.jdbi = jdbi;
 
-        super.checks.add(new IntegerValidator("tid"));
+        super.addCheck(new IntegerValidator("tid"));
     }
 
     @Override

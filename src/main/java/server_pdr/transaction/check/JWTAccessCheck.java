@@ -24,20 +24,25 @@ public class JWTAccessCheck implements Executable {
         String authorization = headers.get("Authorization");
 
         if (authorization == null || authorization.isEmpty()) {
-            return HttpResponseUtils.createAccessDeniedResponse("Token is null");
+            return HttpResponseUtils.createUnauthorizedResponse("Token is null");
         }
 
         if (!authorization.startsWith("Bearer ")) {
-            return HttpResponseUtils.createAccessDeniedResponse("Token is invalid");
+            return HttpResponseUtils.createUnauthorizedResponse("Token is invalid");
         }
 
         String token = authorization.split(" ")[1];
 
         try {
-            Jwts.parser()
+            Jws<Claims> claimsJws = Jwts.parser()
                     .verifyWith(secretKey)
                     .build()
                     .parseSignedClaims(token);
+
+            Claims claims = claimsJws.getPayload();
+
+            params.put("client_id", claims.getSubject());
+            params.put("client_role", claims.get("role", String.class));
 
             return null;
         } catch (ExpiredJwtException e) {

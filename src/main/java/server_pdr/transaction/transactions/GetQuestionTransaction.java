@@ -21,8 +21,8 @@ public class GetQuestionTransaction extends AbstractTransaction {
     public GetQuestionTransaction(Jdbi jdbi) {
         this.jdbi = jdbi;
 
-        super.checks.add(new IntegerValidator("qid"));
-        super.checks.add(new JWTAccessCheck(Main.key));
+        super.addCheck(new IntegerValidator("qid"));
+        super.addCheck(new JWTAccessCheck(Main.key));
     }
 
     @Override

@@ -15,7 +15,7 @@ public class GetImageTransaction extends AbstractTransaction {
     public GetImageTransaction(String allowed_dir, String dir) {
         this.dir = dir;
 
-        super.checks.add(new AbsolutePathCheck(allowed_dir, dir, "image_name"));
+        super.addCheck(new AbsolutePathCheck(allowed_dir, dir, "image_name"));
     }
 
     @Override

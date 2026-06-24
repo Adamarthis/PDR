@@ -26,4 +26,8 @@ public abstract class AbstractTransaction implements ITransaction {
 
         return null;
     }
+
+    public void addCheck (Executable check) {
+        this.checks.add(check);
+    }
 }
