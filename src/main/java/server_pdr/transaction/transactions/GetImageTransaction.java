@@ -10,8 +10,8 @@ import java.io.IOException;
 import java.util.HashMap;
 
 public class GetImageTransaction extends AbstractTransaction {
-    public GetImageTransaction(String allowed_dir, String dir) {
-        super.addCheck(new AbsolutePathCheck(allowed_dir, dir, "image_name"));
+    public GetImageTransaction() {
+        super.addCheck(new AbsolutePathCheck("image_name"));
     }
 
     @Override

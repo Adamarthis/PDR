@@ -26,7 +26,6 @@ public class FileUtils {
         }
     }
 
-    // remove file_path
     public static byte[] getBytes(String file_name) throws IOException {
         if (file_name == null || !SAFE_FILENAME.matcher(file_name).matches()) {
             throw new SecurityException("Invalid file name");
@@ -41,5 +40,18 @@ public class FileUtils {
         }
 
         return Files.readAllBytes(resolved);
+    }
+
+    public static boolean isValidFileName(String name) {
+        return name != null && SAFE_FILENAME.matcher(name).matches();
+    }
+
+    public static boolean existsInAllowedDir(String name) {
+        try {
+            Path resolved = ALLOWED_DIR_PATH.resolve(name).toRealPath(LinkOption.NOFOLLOW_LINKS);
+            return resolved.startsWith(ALLOWED_DIR_PATH);
+        } catch (IOException e) {
+            return false;
+        }
     }
 }

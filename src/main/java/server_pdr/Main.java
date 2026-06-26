@@ -43,7 +43,7 @@ public class Main {
         handler.register("GET", "/theme/{tid}", new GetThemeTransaction(jdbi));
         handler.register("GET", "/question/{qid}", new GetQuestionTransaction(jdbi));
         handler.register("GET", "/answer/{aid}", new GetAnswerTransaction(jdbi));
-        handler.register("GET", "/image/{image_name}", new GetImageTransaction(FileUtils.allowed_directory, "images/"));
+        handler.register("GET", "/image/{image_name}", new GetImageTransaction());
         handler.register("GET", "/refresh", new GetRefreshTransaction(jdbi, 60, key));
 
         jdbi.useExtension(SessionDao.class, dao -> dao.insert("12321", 1, "admin", Instant.now(), Instant.now().plusSeconds(120), false));
