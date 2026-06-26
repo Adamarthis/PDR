@@ -10,8 +10,7 @@ import java.util.HashMap;
 import java.util.regex.Pattern;
 
 public class AbsolutePathCheck implements Executable {
-    private static final Pattern SAFE_FILENAME =
-            Pattern.compile("^[a-zA-Z0-9_\\-]{1,128}\\.(png|jpg|jpeg)$");
+    private static final Pattern SAFE_FILENAME = Pattern.compile("^[a-zA-Z0-9_\\-]{1,128}\\.(png|jpg|jpeg)$");
 
     private final Path allowedDir;
     private final String dir;

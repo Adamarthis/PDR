@@ -8,8 +8,7 @@ import java.nio.file.Paths;
 import java.util.regex.Pattern;
 
 public class FileUtils {
-    private static final Pattern SAFE_FILENAME =
-            Pattern.compile("^[a-zA-Z0-9_\\-]{1,128}\\.(png|jpg|jpeg)$");
+    private static final Pattern SAFE_FILENAME = Pattern.compile("^[a-zA-Z0-9_\\-]{1,128}\\.(png|jpg|jpeg)$");
     public static final String allowed_directory;
     private static final Path ALLOWED_DIR_PATH;
 
@@ -28,7 +27,7 @@ public class FileUtils {
     }
 
     // remove file_path
-    public static byte[] getBytes(String file_path, String file_name) throws IOException {
+    public static byte[] getBytes(String file_name) throws IOException {
         if (file_name == null || !SAFE_FILENAME.matcher(file_name).matches()) {
             throw new SecurityException("Invalid file name");
         }

@@ -38,16 +38,12 @@ public class HttpResponseUtils {
         return response;
     }
 
-    public static FullHttpResponse createFileResponse(String file_path, String file_name, String content_type) throws IOException {
-        return createResponse(200, "OK", FileUtils.getBytes(file_path, file_name), content_type);
+    public static FullHttpResponse createFileResponse(String file_name, String content_type) throws IOException {
+        return createResponse(200, "OK", FileUtils.getBytes(file_name), content_type);
     }
 
     public static FullHttpResponse createTextResponse(int code, String message, String body, String content_type) {
         return createResponse(code, message, body.getBytes(CharsetUtil.UTF_8), content_type);
-    }
-
-    public static FullHttpResponse createJpegResponse(String file_path, String file_name) throws IOException {
-        return createResponse(200, "OK", FileUtils.getBytes(file_path, file_name), JPEG);
     }
 
     public static FullHttpResponse createNotFoundResponse(String body) {
