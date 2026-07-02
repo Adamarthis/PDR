@@ -1,5 +1,7 @@
 package server_pdr.configs;
 
+import server_pdr.utils.ConfigUtils;
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -18,14 +20,14 @@ public class DatabaseConfig {
     }
 
     public static String getDbUrl() {
-        return properties.getProperty("db.url");
+        return ConfigUtils.resolveField(properties.getProperty("db.url"));
     }
 
     public static String getDbUser() {
-        return properties.getProperty("db.user");
+        return ConfigUtils.resolveField(properties.getProperty("db.user"));
     }
 
     public static String getDbPassword() {
-        return properties.getProperty("db.password");
+        return ConfigUtils.resolveField(properties.getProperty("db.password"));
     }
 }

@@ -7,7 +7,10 @@ import io.netty.handler.codec.http.HttpHeaders;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.database.dao.SessionDao;
 import server_pdr.database.entity.Session;
+import server_pdr.server.exceptions.InvalidSessionException;
+import server_pdr.server.exceptions.SessionExpiredException;
 import server_pdr.transaction.Executable;
+import server_pdr.utils.auth.SessionUtils;
 import server_pdr.utils.http.response.HttpResponseUtils;
 
 import javax.crypto.SecretKey;
@@ -37,22 +40,18 @@ public class SessionAccessCheck implements Executable {
 
         String sessionKey = authorization.split(" ")[1];
 
-        Optional<Session> raw_session = jdbi.withExtension(SessionDao.class, dao -> dao.find_by_session_key(sessionKey));
+        try {
+            Session session = SessionUtils.get(sessionKey, jdbi);
 
-        if (raw_session.isPresent()) {
-            Session session = raw_session.get();
+            params.put("client_id", session.getClientId().toString());
+            params.put("client_role", session.getRole());
 
-            if (session.isValid()) {
-                params.put("client_id", session.getClientId().toString());
-                params.put("client_role", session.getRole());
-
-                return null;
-            }
-            else {
-                return HttpResponseUtils.createUnauthorizedResponse("Session key is expired");
-            }
+            return null;
         }
-        else {
+        catch (SessionExpiredException e) {
+            return HttpResponseUtils.createUnauthorizedResponse("Session key is expired");
+        }
+        catch (InvalidSessionException e) {
             return HttpResponseUtils.createUnauthorizedResponse("Session key is invalid");
         }
     }

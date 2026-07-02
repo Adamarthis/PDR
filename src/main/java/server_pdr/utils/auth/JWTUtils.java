@@ -1,22 +1,16 @@
 package server_pdr.utils.auth;
 
-import io.jsonwebtoken.JwtException;
-import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.*;
+import server_pdr.database.dto.SessionDto;
 
 import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.util.Date;
 
 public class JWTUtils {
-    public static SecretKey secretKey;
-
-    public static void setSecretKey(SecretKey secretKey) {
-        JWTUtils.secretKey = secretKey;
-    }
-
-    public static String generateToken(Long id, String role, long expireDelay) {
+    public static String generate(String id, String role, long expireDelay, SecretKey secretKey) {
         return Jwts.builder()
-                .subject(id.toString())
+                .subject(id)
                 .issuedAt(new Date())
                 .expiration(Date.from(Instant.now().plusSeconds(expireDelay)))
                 .claim("role", role)
@@ -25,8 +19,17 @@ public class JWTUtils {
     }
 
     //parse-метод
+    public static SessionDto parse(String token, SecretKey secretKey) throws ExpiredJwtException, MalformedJwtException, IllegalArgumentException, JwtException {
+        Claims claims = Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
 
-    public static boolean isValid(String token) {
+        return new SessionDto(claims.getSubject(), claims.get("role", String.class), claims.getIssuedAt().toInstant(), claims.getExpiration().toInstant());
+    }
+
+    public static boolean isValid(String token, SecretKey secretKey) {
         try {
             Jwts.parser()
                     .verifyWith(secretKey)

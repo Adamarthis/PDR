@@ -4,7 +4,9 @@ import io.jsonwebtoken.*;
 import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
 import io.netty.handler.codec.http.HttpHeaders;
+import server_pdr.database.dto.SessionDto;
 import server_pdr.transaction.Executable;
+import server_pdr.utils.auth.JWTUtils;
 import server_pdr.utils.http.response.HttpResponseUtils;
 
 import javax.crypto.SecretKey;
@@ -34,21 +36,20 @@ public class JWTAccessCheck implements Executable {
         String token = authorization.split(" ")[1];
 
         try {
-            Jws<Claims> claimsJws = Jwts.parser()
-                    .verifyWith(secretKey)
-                    .build()
-                    .parseSignedClaims(token);
+            SessionDto sessionDto = JWTUtils.parse(token, secretKey);
 
-            Claims claims = claimsJws.getPayload();
-
-            params.put("client_id", claims.getSubject());
-            params.put("client_role", claims.get("role", String.class));
+            params.put("client_id", sessionDto.id());
+            params.put("client_role", sessionDto.role());
 
             return null;
         } catch (ExpiredJwtException e) {
             return HttpResponseUtils.createUnauthorizedResponse("Token is expired");
         } catch (MalformedJwtException e) {
             return HttpResponseUtils.createUnauthorizedResponse("Token is malformed");
+        } catch (IllegalArgumentException e) {
+            return HttpResponseUtils.createUnauthorizedResponse("Token or secret key isn't valid");
+        } catch (JwtException e) {
+            return HttpResponseUtils.createUnauthorizedResponse("Unknown token exception");
         }
     }
 }
