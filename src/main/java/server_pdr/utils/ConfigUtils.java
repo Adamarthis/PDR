@@ -7,7 +7,7 @@ public class ConfigUtils {
         if (raw_field.startsWith("${") && raw_field.endsWith("}")) {
             String field = raw_field.substring(2, raw_field.length() - 1);
 
-            String[] values = field.split(":");
+            String[] values = field.split(":", 2);
 
             switch (values.length) {
                 case 1 -> {
