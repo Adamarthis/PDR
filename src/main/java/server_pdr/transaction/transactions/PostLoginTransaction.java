@@ -13,11 +13,11 @@ import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
 
-public class GetLoginTransaction extends AbstractTransaction {
+public class PostLoginTransaction extends AbstractTransaction {
     private final Jdbi jdbi;
     private final long expireDelay;
 
-    public GetLoginTransaction(Jdbi jdbi, long expireDelay) {
+    public PostLoginTransaction(Jdbi jdbi, long expireDelay) {
         this.jdbi = jdbi;
         this.expireDelay = expireDelay;
 
