@@ -9,8 +9,7 @@ import server_pdr.database.entity.Question;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.IntegerValidator;
 import server_pdr.transaction.check.JWTAccessCheck;
-import server_pdr.transaction.check.SessionAccessCheck;
-import server_pdr.utils.http.response.HttpResponseUtils;
+import server_pdr.utils.http.HttpUtils;
 import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
@@ -36,10 +35,10 @@ public class GetQuestionTransaction extends AbstractTransaction {
         if (raw_question.isPresent()) {
             Question question = raw_question.get();
 
-            return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(question), HttpResponseUtils.JSON);
+            return HttpUtils.createTextResponse(200, "OK", JsonUtils.toJson(question), HttpUtils.JSON);
         }
         else {
-            return HttpResponseUtils.createNotFoundResponse("Question is not found");
+            return HttpUtils.createNotFoundResponse("Question is not found");
         }
     }
 }

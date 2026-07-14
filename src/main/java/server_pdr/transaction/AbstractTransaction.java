@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 
 public abstract class AbstractTransaction implements ITransaction {
-    protected List<Executable> checks;
+    private final List<Executable> checks;
 
     public AbstractTransaction() {
         checks = new ArrayList<>();

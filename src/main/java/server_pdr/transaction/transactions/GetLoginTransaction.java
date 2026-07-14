@@ -1,0 +1,34 @@
+package server_pdr.transaction.transactions;
+
+import io.netty.handler.codec.http.FullHttpRequest;
+import io.netty.handler.codec.http.FullHttpResponse;
+import org.jdbi.v3.core.Jdbi;
+import server_pdr.database.dto.SessionKeyDto;
+import server_pdr.transaction.AbstractTransaction;
+import server_pdr.transaction.check.AuthenticationCheck;
+import server_pdr.transaction.check.RequiredBodyParamsCheck;
+import server_pdr.utils.auth.SessionUtils;
+import server_pdr.utils.http.HttpUtils;
+import server_pdr.utils.json.JsonUtils;
+
+import java.util.HashMap;
+
+public class GetLoginTransaction extends AbstractTransaction {
+    private final Jdbi jdbi;
+    private final long expireDelay;
+
+    public GetLoginTransaction(Jdbi jdbi, long expireDelay) {
+        this.jdbi = jdbi;
+        this.expireDelay = expireDelay;
+
+        super.addCheck(new RequiredBodyParamsCheck(new String[] {"name", "password"}));
+        super.addCheck(new AuthenticationCheck("name", "password", jdbi));
+    }
+
+    @Override
+    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
+        String sessionKey = SessionUtils.generate(Long.parseLong(params.get("id")), "user", expireDelay, jdbi); //Сессия на сутки
+
+        return HttpUtils.createTextResponse(200, "OK", JsonUtils.toJson(new SessionKeyDto(sessionKey)), HttpUtils.JSON);
+    }
+}

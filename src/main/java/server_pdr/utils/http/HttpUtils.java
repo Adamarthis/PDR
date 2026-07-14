@@ -1,16 +1,14 @@
-package server_pdr.utils.http.response;
+package server_pdr.utils.http;
 
+import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.http.*;
 import io.netty.util.CharsetUtil;
 import server_pdr.utils.file.FileUtils;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 
-public class HttpResponseUtils {
+public class HttpUtils {
     public static final String PLAINTEXT = "text/plain";
     public static final String JSON = "application/json";
     public static final String HTML = "text/html";
@@ -47,14 +45,37 @@ public class HttpResponseUtils {
     }
 
     public static FullHttpResponse createNotFoundResponse(String body) {
-        return createTextResponse(404, "Not Found", "{\"message\": \"" + body + "\"}", HttpResponseUtils.JSON);
+        return createTextResponse(404, "Not Found", "{\"message\": \"" + body + "\"}", HttpUtils.JSON);
     }
 
     public static FullHttpResponse createAccessDeniedResponse(String body) {
-        return createTextResponse(403, "Access Denied", "{\"message\": \"" + body + "\"}", HttpResponseUtils.JSON);
+        return createTextResponse(403, "Access Denied", "{\"message\": \"" + body + "\"}", HttpUtils.JSON);
     }
 
     public static FullHttpResponse createUnauthorizedResponse(String body) {
-        return createTextResponse(401, "Unauthorized", "{\"message\": \"" + body + "\"}", HttpResponseUtils.JSON);
+        return createTextResponse(401, "Unauthorized", "{\"message\": \"" + body + "\"}", HttpUtils.JSON);
+    }
+
+    public static FullHttpResponse createBadRequestResponse(String body) {
+        return createTextResponse(400, "Bad request", "{\"message\": \"" + body + "\"}", HttpUtils.JSON);
+    }
+
+    public static String getHeader(HttpMessage message, String header) {
+        return message.headers().get(header);
+    }
+
+    public static String getHeader(HttpMessage message, CharSequence header) {
+        return message.headers().get(header);
+    }
+
+    public static String getJSONBody(FullHttpRequest request) {
+        String header = getHeader(request, "content-type");
+
+        if (header == null || !header.toLowerCase().contains(JSON)) {
+            return null;
+        }
+
+        ByteBuf content = request.content();
+        return content.toString(CharsetUtil.UTF_8);
     }
 }

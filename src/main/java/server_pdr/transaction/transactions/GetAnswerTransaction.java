@@ -7,7 +7,7 @@ import server_pdr.database.dao.AnswerDao;
 import server_pdr.database.entity.Answer;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.IntegerValidator;
-import server_pdr.utils.http.response.HttpResponseUtils;
+import server_pdr.utils.http.HttpUtils;
 import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
@@ -31,10 +31,10 @@ public class GetAnswerTransaction extends AbstractTransaction {
         if (raw_answer.isPresent()) {
             Answer answer = raw_answer.get();
 
-            return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(answer), HttpResponseUtils.JSON);
+            return HttpUtils.createTextResponse(200, "OK", JsonUtils.toJson(answer), HttpUtils.JSON);
         }
         else {
-            return HttpResponseUtils.createNotFoundResponse("Answer is not found");
+            return HttpUtils.createNotFoundResponse("Answer is not found");
         }
     }
 }

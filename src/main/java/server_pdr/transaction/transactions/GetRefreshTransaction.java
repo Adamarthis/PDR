@@ -7,7 +7,7 @@ import server_pdr.database.dto.TokenDto;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.SessionAccessCheck;
 import server_pdr.utils.auth.JWTUtils;
-import server_pdr.utils.http.response.HttpResponseUtils;
+import server_pdr.utils.http.HttpUtils;
 import server_pdr.utils.json.JsonUtils;
 
 import javax.crypto.SecretKey;
@@ -28,6 +28,6 @@ public class GetRefreshTransaction extends AbstractTransaction {
     public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
         String token = JWTUtils.generate(params.get("client_id"), params.get("client_role"), expireDelay, secretKey);
 
-        return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(new TokenDto(token)), HttpResponseUtils.JSON);
+        return HttpUtils.createTextResponse(200, "OK", JsonUtils.toJson(new TokenDto(token)), HttpUtils.JSON);
     }
 }

@@ -5,11 +5,12 @@ import io.netty.handler.codec.http.FullHttpResponse;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.utils.auth.SessionUtils;
-import server_pdr.utils.http.response.HttpResponseUtils;
+import server_pdr.utils.http.HttpUtils;
 import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
 
+@Deprecated
 public class GetSessionKey extends AbstractTransaction {
     private final Jdbi jdbi;
 
@@ -21,6 +22,6 @@ public class GetSessionKey extends AbstractTransaction {
     public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
         String sessionKey = SessionUtils.generate(Long.parseLong(params.get("id")), params.get("role"), Long.parseLong(params.get("delayGetSessionKey")), jdbi);
 
-        return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(sessionKey), HttpResponseUtils.JSON);
+        return HttpUtils.createTextResponse(200, "OK", JsonUtils.toJson(sessionKey), HttpUtils.JSON);
     }
 }
