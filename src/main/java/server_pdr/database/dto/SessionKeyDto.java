@@ -1,3 +1,5 @@
 package server_pdr.database.dto;
 
-public record SessionKeyDto (String session_key) {}
+public record SessionKeyDto (
+        String session_key
+) {}

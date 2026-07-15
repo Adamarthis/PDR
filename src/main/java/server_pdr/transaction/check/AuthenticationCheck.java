@@ -33,7 +33,7 @@ public class AuthenticationCheck implements Executable {
         String name = params.get(nameField);
         String password = params.get(passwordField);
 
-        params.remove(passwordField);
+        params.remove(passwordField); //надо затереть
         params.remove(nameField);
 
         if (name == null || password == null) {
