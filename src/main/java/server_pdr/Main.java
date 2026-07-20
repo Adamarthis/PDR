@@ -35,7 +35,7 @@ public class Main {
         handler.register("GET", "/question/{qid}", new GetQuestionTransaction(jdbi));
         handler.register("GET", "/answer/{aid}", new GetAnswerTransaction(jdbi));
         handler.register("GET", "/image/{image_name}", new GetImageTransaction());
-        handler.register("GET", "/refresh", new GetRefreshTransaction(jdbi, 60 * 5, Main.key));//Возможно сделать POST-командой
+        handler.register("POST", "/refresh", new GetRefreshTransaction(jdbi, 60 * 5, Main.key));//Возможно сделать POST-командой
         handler.register("POST", "/login", new PostLoginTransaction(jdbi, 60 * 60 * 24));
         handler.register("GET", "/create/{id}/{role}/{delay}", new GetSessionKey(jdbi));
 
