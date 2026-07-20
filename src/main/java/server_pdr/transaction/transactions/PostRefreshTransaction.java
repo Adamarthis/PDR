@@ -13,11 +13,11 @@ import server_pdr.utils.json.JsonUtils;
 import javax.crypto.SecretKey;
 import java.util.HashMap;
 
-public class GetRefreshTransaction extends AbstractTransaction {
+public class PostRefreshTransaction extends AbstractTransaction {
     private final long expireDelay;
     private final SecretKey secretKey;
 
-    public GetRefreshTransaction(Jdbi jdbi, long expireDelay, SecretKey secretKey) {
+    public PostRefreshTransaction(Jdbi jdbi, long expireDelay, SecretKey secretKey) {
         this.expireDelay = expireDelay;
         this.secretKey = secretKey;
 
