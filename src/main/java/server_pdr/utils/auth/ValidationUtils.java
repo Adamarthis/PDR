@@ -1,6 +1,6 @@
 package server_pdr.utils.auth;
 
-import server_pdr.database.Role;
+import server_pdr.enums.Role;
 
 import java.util.regex.Pattern;
 

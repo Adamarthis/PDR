@@ -1,4 +1,4 @@
-package server_pdr.database;
+package server_pdr.enums;
 
 public enum Role {
     CLIENT(1, "client"),

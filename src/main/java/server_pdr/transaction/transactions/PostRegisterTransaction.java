@@ -13,7 +13,6 @@ import server_pdr.utils.auth.ValidationUtils;
 import server_pdr.utils.http.ContentType;
 import server_pdr.utils.http.ErrorResponseUtils;
 import server_pdr.utils.http.HttpResponseUtils;
-import server_pdr.utils.http.HttpUtils;
 import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
