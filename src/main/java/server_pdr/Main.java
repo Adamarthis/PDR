@@ -25,8 +25,6 @@ public class Main {
         Jdbi jdbi = Jdbi.create(DatabaseConfig.getDbUrl(), DatabaseConfig.getDbUser(), DatabaseConfig.getDbPassword());
         jdbi.installPlugin(new SqlObjectPlugin());
 
-        //jdbi.useExtension(SessionDao.class, dao -> dao.insert("123", 1, "admin", Instant.now(), Instant.now().plusSeconds(60 * 60), false));
-
         TransactionHandler handler = new TransactionHandler();
         handler.register("GET", "/theme/{tid}", new GetThemeTransaction(jdbi));
         handler.register("GET", "/question/{qid}", new GetQuestionTransaction(jdbi));

@@ -7,6 +7,7 @@ import server_pdr.utils.file.FileUtils;
 
 import java.io.IOException;
 
+@Deprecated
 public class NettyHttpResponseUtils {
     public static FullHttpResponse createResponse(int code, String message, byte[] body, String contentType) {
         FullHttpResponse response = new DefaultFullHttpResponse(

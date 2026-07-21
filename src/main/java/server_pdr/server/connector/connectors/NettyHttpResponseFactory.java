@@ -5,6 +5,7 @@ import server_pdr.server.connector.IHttpResponseFactory;
 
 import java.lang.reflect.InvocationTargetException;
 
+@Deprecated
 public class NettyHttpResponseFactory implements IHttpResponseFactory {
     @Override
     public IHttpResponse create() throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {

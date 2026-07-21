@@ -5,6 +5,7 @@ import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.HttpMessage;
 import io.netty.util.CharsetUtil;
 
+@Deprecated
 public class NettyHttpUtils {
 
     public static String getHeader(HttpMessage message, String header) {

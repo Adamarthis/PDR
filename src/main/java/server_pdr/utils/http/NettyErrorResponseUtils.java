@@ -2,6 +2,7 @@ package server_pdr.utils.http;
 
 import io.netty.handler.codec.http.FullHttpResponse;
 
+@Deprecated
 public class NettyErrorResponseUtils {
 
     public static FullHttpResponse createNotFoundResponse(String message) {
