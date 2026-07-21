@@ -1,14 +1,15 @@
 package server_pdr.transaction.transactions;
 
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.database.dto.TokenDto;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.SessionAccessCheck;
 import server_pdr.utils.auth.JWTUtils;
 import server_pdr.utils.http.ContentType;
-import server_pdr.utils.http.NettyHttpResponseUtils;
+import server_pdr.utils.http.HttpResponseUtils;
 import server_pdr.utils.json.JsonUtils;
 
 import javax.crypto.SecretKey;
@@ -26,9 +27,9 @@ public class PostRefreshTransaction extends AbstractTransaction {
     }
 
     @Override
-    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
         String token = JWTUtils.generate(params.get("client_id"), params.get("client_role"), expireDelay, secretKey);
 
-        return NettyHttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(new TokenDto(token)), ContentType.JSON);
+        return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(new TokenDto(token)), ContentType.JSON, responseFactory);
     }
 }

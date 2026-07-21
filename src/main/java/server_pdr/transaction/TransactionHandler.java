@@ -43,7 +43,7 @@ public class TransactionHandler {
         return null;
     }
 
-    public IHttpResponse execute(String method, String url, IHttpRequest request, IHttpResponseFactory responseFactory) {
+    public IHttpResponse execute(String method, String url, IHttpRequest request, IHttpResponseFactory responseFactory) throws Exception {
         String[] values = TransactionSchemaUtils.separate(url, "/");
 
         TransactionSchema schema = get(method, url);

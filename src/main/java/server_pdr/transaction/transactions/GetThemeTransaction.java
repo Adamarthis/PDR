@@ -1,17 +1,16 @@
 package server_pdr.transaction.transactions;
 
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.Main;
 import server_pdr.database.dao.ThemeDao;
 import server_pdr.database.entity.Theme;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.IntegerValidator;
 import server_pdr.transaction.check.JWTAccessCheck;
-import server_pdr.utils.http.ContentType;
-import server_pdr.utils.http.NettyErrorResponseUtils;
-import server_pdr.utils.http.NettyHttpResponseUtils;
+import server_pdr.utils.http.*;
 import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
@@ -28,7 +27,7 @@ public class GetThemeTransaction extends AbstractTransaction {
     }
 
     @Override
-    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
         int tid = Integer.parseInt(params.get("tid"));
 
         Optional<Theme> raw_theme = jdbi.withExtension(ThemeDao.class, dao->dao.find_by_id(tid));
@@ -36,10 +35,10 @@ public class GetThemeTransaction extends AbstractTransaction {
         if (raw_theme.isPresent()) {
             Theme theme = raw_theme.get();
 
-            return NettyHttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(theme), ContentType.JSON);
+            return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(theme), ContentType.JSON, responseFactory);
         }
         else {
-            return NettyErrorResponseUtils.createNotFoundResponse("Theme is not found");
+            return ErrorResponseUtils.createNotFoundResponse("Theme is not found", responseFactory);
         }
     }
 }

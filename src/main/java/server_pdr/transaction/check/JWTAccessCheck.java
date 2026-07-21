@@ -1,13 +1,13 @@
 package server_pdr.transaction.check;
 
 import io.jsonwebtoken.*;
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
-import io.netty.handler.codec.http.HttpHeaders;
 import server_pdr.database.dto.SessionDto;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.Executable;
 import server_pdr.utils.auth.JWTUtils;
-import server_pdr.utils.http.NettyErrorResponseUtils;
+import server_pdr.utils.http.ErrorResponseUtils;
 
 import javax.crypto.SecretKey;
 import java.util.HashMap;
@@ -20,17 +20,15 @@ public class JWTAccessCheck implements Executable {
     }
 
     @Override
-    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
-        HttpHeaders headers = request.headers();
-
-        String authorization = headers.get("Authorization");
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
+        String authorization = request.getHeader("Authorization");
 
         if (authorization == null || authorization.isEmpty()) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Token is null");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token is null", responseFactory);
         }
 
         if (!authorization.startsWith("Bearer ")) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Token is invalid");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token is invalid", responseFactory);
         }
 
         String token = authorization.split(" ")[1];
@@ -43,13 +41,13 @@ public class JWTAccessCheck implements Executable {
 
             return null;
         } catch (ExpiredJwtException e) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Token is expired");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token is expired", responseFactory);
         } catch (MalformedJwtException e) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Token is malformed");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token is malformed", responseFactory);
         } catch (IllegalArgumentException e) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Token or secret key isn't valid");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token or secret key isn't valid", responseFactory);
         } catch (JwtException e) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Unknown token exception");
+            return ErrorResponseUtils.createUnauthorizedResponse("Unknown token exception", responseFactory);
         }
     }
 }

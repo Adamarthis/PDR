@@ -9,9 +9,7 @@ import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.IntegerValidator;
-import server_pdr.utils.http.ContentType;
-import server_pdr.utils.http.NettyErrorResponseUtils;
-import server_pdr.utils.http.NettyHttpResponseUtils;
+import server_pdr.utils.http.*;
 import server_pdr.transaction.check.JWTAccessCheck;
 import server_pdr.utils.json.JsonUtils;
 
@@ -29,7 +27,7 @@ public class GetAnswerTransaction extends AbstractTransaction {
     }
 
     @Override
-    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) {
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
         int aid = Integer.parseInt(params.get("aid"));
 
         Optional<Answer> raw_answer = jdbi.withExtension(AnswerDao.class, dao->dao.find_by_id(aid));
@@ -37,10 +35,10 @@ public class GetAnswerTransaction extends AbstractTransaction {
         if (raw_answer.isPresent()) {
             Answer answer = raw_answer.get();
 
-            return NettyHttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(answer), ContentType.JSON);
+            return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(answer), ContentType.JSON, responseFactory);
         }
         else {
-            return NettyErrorResponseUtils.createNotFoundResponse("Answer is not found");
+            return ErrorResponseUtils.createNotFoundResponse("Answer is not found", responseFactory);
         }
     }
 }

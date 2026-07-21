@@ -1,10 +1,11 @@
 package server_pdr.transaction.check;
 
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.Executable;
-import server_pdr.utils.http.NettyErrorResponseUtils;
-import server_pdr.utils.http.NettyHttpUtils;
+import server_pdr.utils.http.ErrorResponseUtils;
+import server_pdr.utils.http.HttpUtils;
 import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
@@ -17,22 +18,22 @@ public class RequiredBodyParamsCheck implements Executable {
     }
 
     @Override
-    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
-        String body = NettyHttpUtils.getJson(request);
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
+        String body = HttpUtils.getJson(request);
 
         if (body == null) {
-            return NettyErrorResponseUtils.createBadRequestResponse("Body must be in json format"); //тело не json или заголовка нет вообще
+            return ErrorResponseUtils.createBadRequestResponse("Body must be in json format", responseFactory); //тело не json или заголовка нет вообще
         }
 
         HashMap<String, String> map = JsonUtils.toFlatMap(body);
 
         if (map == null) {
-            return NettyErrorResponseUtils.createBadRequestResponse("Json body is invalid"); //тело не соответствует json-у, jackson не смог спарсить карту
+            return ErrorResponseUtils.createBadRequestResponse("Json body is invalid", responseFactory); //тело не соответствует json-у, jackson не смог спарсить карту
         }
 
         for (String key : this.requiredParams) {
             if (!map.containsKey(key)) {
-                return NettyErrorResponseUtils.createBadRequestResponse("Missing body param '" + key + "'"); //какого-то ключа нет
+                return ErrorResponseUtils.createBadRequestResponse("Missing body param '" + key + "'", responseFactory); //какого-то ключа нет
             }
         }
 

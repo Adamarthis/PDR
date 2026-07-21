@@ -3,14 +3,14 @@ package server_pdr.transaction.transactions;
 import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
 import server_pdr.Main;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.AbsolutePathCheck;
 import server_pdr.transaction.check.JWTAccessCheck;
-import server_pdr.utils.http.ContentType;
-import server_pdr.utils.http.NettyErrorResponseUtils;
-import server_pdr.utils.http.NettyHttpResponseUtils;
+import server_pdr.utils.http.*;
 
-import java.io.IOException;
 import java.util.HashMap;
 
 public class GetImageTransaction extends AbstractTransaction {
@@ -20,18 +20,16 @@ public class GetImageTransaction extends AbstractTransaction {
     }
 
     @Override
-    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
         String image_name = params.get("image_name");
 
-        try {
-            if (image_name.endsWith(".png")) {
-                return NettyHttpResponseUtils.createFileResponse(image_name, ContentType.PNG);
-            }
-            else if (image_name.endsWith(".jpg") || image_name.endsWith(".jpeg")) {
-                return NettyHttpResponseUtils.createFileResponse(image_name, ContentType.JPEG);
-            }
-        } catch (IOException _) {}
+        if (image_name.endsWith(".png")) {
+            return HttpResponseUtils.createFileResponse(image_name, ContentType.PNG, responseFactory);
+        }
+        else if (image_name.endsWith(".jpg") || image_name.endsWith(".jpeg")) {
+            return HttpResponseUtils.createFileResponse(image_name, ContentType.JPEG, responseFactory);
+        }
 
-        return NettyErrorResponseUtils.createNotFoundResponse("File not found");
+        return ErrorResponseUtils.createNotFoundResponse("File not found", responseFactory);
     }
 }

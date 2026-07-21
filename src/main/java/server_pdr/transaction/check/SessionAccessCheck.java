@@ -1,15 +1,15 @@
 package server_pdr.transaction.check;
 
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
-import io.netty.handler.codec.http.HttpHeaders;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.database.entity.Session;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.server.exceptions.InvalidSessionException;
 import server_pdr.server.exceptions.SessionExpiredException;
 import server_pdr.transaction.Executable;
 import server_pdr.utils.auth.SessionUtils;
-import server_pdr.utils.http.NettyErrorResponseUtils;
+import server_pdr.utils.http.ErrorResponseUtils;
 
 import java.util.HashMap;
 
@@ -21,17 +21,15 @@ public class SessionAccessCheck implements Executable {
     }
 
     @Override
-    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
-        HttpHeaders headers = request.headers();
-
-        String authorization = headers.get("Authorization");
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
+        String authorization = request.getHeader("Authorization");
 
         if (authorization == null || authorization.isEmpty()) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Session key is null");
+            return ErrorResponseUtils.createUnauthorizedResponse("Session key is null", responseFactory);
         }
 
         if (!authorization.startsWith("Bearer ")) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Session key is invalid");
+            return ErrorResponseUtils.createUnauthorizedResponse("Session key is invalid", responseFactory);
         }
 
         String sessionKey = authorization.split(" ")[1];
@@ -45,10 +43,10 @@ public class SessionAccessCheck implements Executable {
             return null;
         }
         catch (SessionExpiredException e) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Session key is expired");
+            return ErrorResponseUtils.createUnauthorizedResponse("Session key is expired", responseFactory);
         }
         catch (InvalidSessionException e) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Session key is invalid");
+            return ErrorResponseUtils.createUnauthorizedResponse("Session key is invalid", responseFactory);
         }
     }
 }

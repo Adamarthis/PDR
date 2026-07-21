@@ -1,17 +1,16 @@
 package server_pdr.transaction.transactions;
 
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.Main;
 import server_pdr.database.dao.QuestionDao;
 import server_pdr.database.entity.Question;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.IntegerValidator;
 import server_pdr.transaction.check.JWTAccessCheck;
-import server_pdr.utils.http.ContentType;
-import server_pdr.utils.http.NettyErrorResponseUtils;
-import server_pdr.utils.http.NettyHttpResponseUtils;
+import server_pdr.utils.http.*;
 import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
@@ -28,7 +27,7 @@ public class GetQuestionTransaction extends AbstractTransaction {
     }
 
     @Override
-    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
         int qid = Integer.parseInt(params.get("qid"));
 
         Optional<Question> raw_question = jdbi.withExtension(QuestionDao.class, dao->dao.find_by_id(qid));
@@ -36,10 +35,10 @@ public class GetQuestionTransaction extends AbstractTransaction {
         if (raw_question.isPresent()) {
             Question question = raw_question.get();
 
-            return NettyHttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(question), ContentType.JSON);
+            return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(question), ContentType.JSON, responseFactory);
         }
         else {
-            return NettyErrorResponseUtils.createNotFoundResponse("Question is not found");
+            return ErrorResponseUtils.createNotFoundResponse("Question is not found", responseFactory);
         }
     }
 }
