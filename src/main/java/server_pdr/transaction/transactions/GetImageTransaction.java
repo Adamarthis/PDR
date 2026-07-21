@@ -7,6 +7,9 @@ import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.AbsolutePathCheck;
 import server_pdr.transaction.check.JWTAccessCheck;
 import server_pdr.utils.http.HttpUtils;
+import server_pdr.utils.http.ContentType;
+import server_pdr.utils.http.ErrorResponseUtils;
+import server_pdr.utils.http.HttpResponseUtils;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -23,13 +26,13 @@ public class GetImageTransaction extends AbstractTransaction {
 
         try {
             if (image_name.endsWith(".png")) {
-                return HttpUtils.createFileResponse(image_name, HttpUtils.PNG);
+                return HttpResponseUtils.createFileResponse(image_name, ContentType.PNG);
             }
             else if (image_name.endsWith(".jpg") || image_name.endsWith(".jpeg")) {
-                return HttpUtils.createFileResponse(image_name, HttpUtils.JPEG);
+                return HttpResponseUtils.createFileResponse(image_name, ContentType.JPEG);
             }
         } catch (IOException _) {}
 
-        return HttpUtils.createNotFoundResponse("File not found");
+        return ErrorResponseUtils.createNotFoundResponse("File not found");
     }
 }

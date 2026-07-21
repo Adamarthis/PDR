@@ -15,7 +15,6 @@ import server_pdr.configs.DatabaseConfig;
 import server_pdr.server.handler.HttpHandler;
 import server_pdr.transaction.TransactionHandler;
 import server_pdr.transaction.transactions.*;
-import server_pdr.utils.auth.PasswordUtils;
 
 import javax.crypto.SecretKey;
 
@@ -23,8 +22,6 @@ public class Main {
     public static final SecretKey key = Jwts.SIG.HS256.key().build();
 
     public static void main(String[] args) throws InterruptedException {
-        System.out.println(PasswordUtils.hash("123456", 12));
-
         Jdbi jdbi = Jdbi.create(DatabaseConfig.getDbUrl(), DatabaseConfig.getDbUser(), DatabaseConfig.getDbPassword());
         jdbi.installPlugin(new SqlObjectPlugin());
 

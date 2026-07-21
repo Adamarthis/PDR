@@ -7,7 +7,7 @@ import server_pdr.database.dao.ClientDao;
 import server_pdr.database.entity.Client;
 import server_pdr.transaction.Executable;
 import server_pdr.utils.auth.PasswordUtils;
-import server_pdr.utils.http.HttpUtils;
+import server_pdr.utils.http.ErrorResponseUtils;
 
 import java.util.HashMap;
 import java.util.Optional;
@@ -37,19 +37,19 @@ public class AuthenticationCheck implements Executable {
         params.remove(nameField);
 
         if (name == null || password == null) {
-            return HttpUtils.createBadRequestResponse("Missing name or password"); //Полей для авторизации нет
+            return ErrorResponseUtils.createBadRequestResponse("Missing name or password"); //Полей для авторизации нет
         }
 
         Optional<Client> raw_client = jdbi.withExtension(ClientDao.class, dao -> dao.find_by_name(name));
 
         if (raw_client.isEmpty()) {
-            return HttpUtils.createUnauthorizedResponse("Invalid name or password"); //Клиент не найден
+            return ErrorResponseUtils.createUnauthorizedResponse("Invalid name or password"); //Клиент не найден
         }
 
         Client client = raw_client.get();
 
         if (!PasswordUtils.check(password, client.getPassword())) {
-            return HttpUtils.createUnauthorizedResponse("Invalid name or password"); //Пароль не подходит
+            return ErrorResponseUtils.createUnauthorizedResponse("Invalid name or password"); //Пароль не подходит
         }
 
         params.put("id", String.valueOf(client.getId())); //Передаю айди клиента дальше

@@ -10,6 +10,9 @@ import server_pdr.transaction.check.RequiredBodyParamsCheck;
 import server_pdr.utils.auth.PasswordUtils;
 import server_pdr.utils.auth.SessionUtils;
 import server_pdr.utils.auth.ValidationUtils;
+import server_pdr.utils.http.ContentType;
+import server_pdr.utils.http.ErrorResponseUtils;
+import server_pdr.utils.http.HttpResponseUtils;
 import server_pdr.utils.http.HttpUtils;
 import server_pdr.utils.json.JsonUtils;
 
@@ -43,22 +46,22 @@ public class PostRegisterTransaction extends AbstractTransaction {
 
         //check (можно вынести в проверку)
         if (!ValidationUtils.nameIsValid(name)) {
-            return HttpUtils.createBadRequestResponse("Name is invalid. Name pattern: " + ValidationUtils.NAME_PATTERN);
+            return ErrorResponseUtils.createBadRequestResponse("Name is invalid. Name pattern: " + ValidationUtils.NAME_PATTERN);
         }
         if (jdbi.withExtension(ClientDao.class, dao -> dao.find_by_name(name)).isPresent()) {
-            return HttpUtils.createBadRequestResponse("Name '" + name + "' is already exists");
+            return ErrorResponseUtils.createBadRequestResponse("Name '" + name + "' is already exists");
         }
         if (!ValidationUtils.passwordIsValid(password)) {
-            return HttpUtils.createBadRequestResponse("Password is invalid. Password pattern: " + ValidationUtils.PASSWORD_PATTERN);
+            return ErrorResponseUtils.createBadRequestResponse("Password is invalid. Password pattern: " + ValidationUtils.PASSWORD_PATTERN);
         }
         if (!ValidationUtils.roleIsValid(role)) {
-            return HttpUtils.createBadRequestResponse("Role is invalid");
+            return ErrorResponseUtils.createBadRequestResponse("Role is invalid");
         }
 
         long id = jdbi.withExtension(ClientDao.class, dao -> dao.insert(name, PasswordUtils.hash(password, 12), role));
 
         String sessionKey = SessionUtils.generate(id, role, expireDelay, jdbi);
 
-        return HttpUtils.createTextResponse(200, "OK", JsonUtils.toJson(new SessionKeyDto(sessionKey)), HttpUtils.JSON);
+        return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(new SessionKeyDto(sessionKey)), ContentType.JSON);
     }
 }
