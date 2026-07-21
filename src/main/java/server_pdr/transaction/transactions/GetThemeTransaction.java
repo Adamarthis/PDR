@@ -9,10 +9,9 @@ import server_pdr.database.entity.Theme;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.IntegerValidator;
 import server_pdr.transaction.check.JWTAccessCheck;
-import server_pdr.utils.http.HttpUtils;
 import server_pdr.utils.http.ContentType;
-import server_pdr.utils.http.ErrorResponseUtils;
-import server_pdr.utils.http.HttpResponseUtils;
+import server_pdr.utils.http.NettyErrorResponseUtils;
+import server_pdr.utils.http.NettyHttpResponseUtils;
 import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
@@ -37,10 +36,10 @@ public class GetThemeTransaction extends AbstractTransaction {
         if (raw_theme.isPresent()) {
             Theme theme = raw_theme.get();
 
-            return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(theme), ContentType.JSON);
+            return NettyHttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(theme), ContentType.JSON);
         }
         else {
-            return ErrorResponseUtils.createNotFoundResponse("Theme is not found");
+            return NettyErrorResponseUtils.createNotFoundResponse("Theme is not found");
         }
     }
 }

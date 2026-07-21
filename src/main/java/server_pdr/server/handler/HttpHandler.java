@@ -5,7 +5,7 @@ import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;
 import io.netty.handler.codec.http.*;
 import server_pdr.transaction.TransactionHandler;
-import server_pdr.utils.http.ErrorResponseUtils;
+import server_pdr.utils.http.NettyErrorResponseUtils;
 
 public class HttpHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
     private final TransactionHandler handler;
@@ -25,7 +25,7 @@ public class HttpHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
             ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
         }
         else {
-            ctx.writeAndFlush(ErrorResponseUtils.createNotFoundResponse("Resource is not exists")).addListener(ChannelFutureListener.CLOSE);
+            ctx.writeAndFlush(NettyErrorResponseUtils.createNotFoundResponse("Resource is not exists")).addListener(ChannelFutureListener.CLOSE);
         }
     }
 }

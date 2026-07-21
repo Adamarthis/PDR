@@ -1,10 +1,11 @@
 package server_pdr.transaction;
 
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 
 import java.util.HashMap;
 
 public interface Executable {
-    FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params);
+    IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception;
 }

@@ -2,6 +2,9 @@ package server_pdr.transaction;
 
 import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,9 +18,9 @@ public abstract class AbstractTransaction implements ITransaction {
     }
 
     @Override
-    public FullHttpResponse check(FullHttpRequest request, HashMap<String, String> params) {
+    public IHttpResponse check(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
         for (Executable check : this.checks) {
-            FullHttpResponse response = check.execute(request, params);
+            IHttpResponse response = check.execute(request, params, responseFactory);
 
             if (response != null) {
                 return response;

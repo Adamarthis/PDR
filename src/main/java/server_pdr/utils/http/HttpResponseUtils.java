@@ -1,32 +1,16 @@
 package server_pdr.utils.http;
 
-import io.netty.buffer.Unpooled;
-import io.netty.handler.codec.http.*;
 import io.netty.util.CharsetUtil;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.utils.file.FileUtils;
 
-import java.io.IOException;
-
 public class HttpResponseUtils {
-
-    public static FullHttpResponse createResponse(int code, String message, byte[] body, String contentType) {
-        FullHttpResponse response = new DefaultFullHttpResponse(
-                HttpVersion.HTTP_1_1,
-                new HttpResponseStatus(code, message),
-                Unpooled.wrappedBuffer(body)
-        );
-
-        response.headers().set(HttpHeaderNames.CONTENT_LENGTH, response.content().readableBytes());
-        response.headers().set(HttpHeaderNames.CONTENT_TYPE, contentType);
-
-        return response;
+    public static IHttpResponse createTextResponse(int code, String message, String body, String contentType, IHttpResponseFactory responseFactory) throws Exception {
+        return responseFactory.create().setCode(code).setMessage(message).setBody(body.getBytes(CharsetUtil.UTF_8)).setContentType(contentType);
     }
 
-    public static FullHttpResponse createTextResponse(int code, String message, String body, String contentType) {
-        return createResponse(code, message, body.getBytes(CharsetUtil.UTF_8), contentType);
-    }
-
-    public static FullHttpResponse createFileResponse(String fileName, String contentType) throws IOException {
-        return createResponse(200, "OK", FileUtils.getBytes(fileName), contentType);
+    public static IHttpResponse createFileResponse(String fileName, String contentType, IHttpResponseFactory responseFactory) throws Exception {
+        return responseFactory.create().setCode(200).setMessage("OK").setBody(FileUtils.getBytes(fileName)).setContentType(contentType);
     }
 }

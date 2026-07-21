@@ -2,7 +2,7 @@ package server_pdr.server.connector.connectors;
 
 import io.netty.handler.codec.http.FullHttpResponse;
 import server_pdr.server.connector.IHttpResponse;
-import server_pdr.utils.http.HttpResponseUtils;
+import server_pdr.utils.http.NettyHttpResponseUtils;
 
 public class NettyHttpResponse implements IHttpResponse {
     private int code;
@@ -44,6 +44,6 @@ public class NettyHttpResponse implements IHttpResponse {
     }
 
     public FullHttpResponse build() {
-        return HttpResponseUtils.createResponse(code, message, body, contentType);
+        return NettyHttpResponseUtils.createResponse(code, message, body, contentType);
     }
 }

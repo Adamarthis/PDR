@@ -9,7 +9,7 @@ import server_pdr.server.exceptions.InvalidSessionException;
 import server_pdr.server.exceptions.SessionExpiredException;
 import server_pdr.transaction.Executable;
 import server_pdr.utils.auth.SessionUtils;
-import server_pdr.utils.http.ErrorResponseUtils;
+import server_pdr.utils.http.NettyErrorResponseUtils;
 
 import java.util.HashMap;
 
@@ -27,11 +27,11 @@ public class SessionAccessCheck implements Executable {
         String authorization = headers.get("Authorization");
 
         if (authorization == null || authorization.isEmpty()) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Session key is null");
+            return NettyErrorResponseUtils.createUnauthorizedResponse("Session key is null");
         }
 
         if (!authorization.startsWith("Bearer ")) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Session key is invalid");
+            return NettyErrorResponseUtils.createUnauthorizedResponse("Session key is invalid");
         }
 
         String sessionKey = authorization.split(" ")[1];
@@ -45,10 +45,10 @@ public class SessionAccessCheck implements Executable {
             return null;
         }
         catch (SessionExpiredException e) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Session key is expired");
+            return NettyErrorResponseUtils.createUnauthorizedResponse("Session key is expired");
         }
         catch (InvalidSessionException e) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Session key is invalid");
+            return NettyErrorResponseUtils.createUnauthorizedResponse("Session key is invalid");
         }
     }
 }

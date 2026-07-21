@@ -1,7 +1,8 @@
 package server_pdr.transaction;
 
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.schema.TransactionSchema;
 import server_pdr.utils.transaction.schema.TransactionSchemaUtils;
 
@@ -42,7 +43,7 @@ public class TransactionHandler {
         return null;
     }
 
-    public FullHttpResponse execute(String method, String url, FullHttpRequest request) {
+    public IHttpResponse execute(String method, String url, IHttpRequest request, IHttpResponseFactory responseFactory) {
         String[] values = TransactionSchemaUtils.separate(url, "/");
 
         TransactionSchema schema = get(method, url);
@@ -55,10 +56,10 @@ public class TransactionHandler {
 
         HashMap<String, String> params = TransactionSchemaUtils.extractParams(values, schema.getSchema());
 
-        FullHttpResponse response = transaction.check(request, params);
+        IHttpResponse response = transaction.check(request, params, responseFactory);
 
         if (response == null) {
-            return transaction.execute(request, params);
+            return transaction.execute(request, params, responseFactory);
         }
 
         return response;

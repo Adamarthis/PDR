@@ -3,7 +3,7 @@ package server_pdr.transaction.check;
 import io.netty.handler.codec.http.FullHttpRequest;
 import io.netty.handler.codec.http.FullHttpResponse;
 import server_pdr.transaction.Executable;
-import server_pdr.utils.http.ErrorResponseUtils;
+import server_pdr.utils.http.NettyErrorResponseUtils;
 
 import java.util.HashMap;
 
@@ -24,7 +24,7 @@ public class IntegerValidator implements Executable {
             return null;
         }
         catch (NumberFormatException e) {
-            return ErrorResponseUtils.createNotFoundResponse("Question's id is not an integer");
+            return NettyErrorResponseUtils.createNotFoundResponse("Question's id is not an integer");
         }
     }
 }
