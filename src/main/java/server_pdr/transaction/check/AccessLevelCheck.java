@@ -1,7 +1,8 @@
 package server_pdr.transaction.check;
 
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.Executable;
 
 import java.util.HashMap;
@@ -16,7 +17,7 @@ public class AccessLevelCheck implements Executable {
     }
 
     @Override
-    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) {
 
         return null;
     }
