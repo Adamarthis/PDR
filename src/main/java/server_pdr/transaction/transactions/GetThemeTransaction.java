@@ -7,7 +7,9 @@ import server_pdr.database.dao.ThemeDao;
 import server_pdr.database.entity.Theme;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.IntegerValidator;
-import server_pdr.utils.http.HttpUtils;
+import server_pdr.utils.http.ContentType;
+import server_pdr.utils.http.ErrorResponseUtils;
+import server_pdr.utils.http.HttpResponseUtils;
 import server_pdr.utils.json.JsonUtils;
 
 import java.util.HashMap;
@@ -31,10 +33,10 @@ public class GetThemeTransaction extends AbstractTransaction {
         if (raw_theme.isPresent()) {
             Theme theme = raw_theme.get();
 
-            return HttpUtils.createTextResponse(200, "OK", JsonUtils.toJson(theme), HttpUtils.JSON);
+            return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(theme), ContentType.JSON);
         }
         else {
-            return HttpUtils.createNotFoundResponse("Theme is not found");
+            return ErrorResponseUtils.createNotFoundResponse("Theme is not found");
         }
     }
 }

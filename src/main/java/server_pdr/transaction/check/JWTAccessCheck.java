@@ -7,7 +7,7 @@ import io.netty.handler.codec.http.HttpHeaders;
 import server_pdr.database.dto.SessionDto;
 import server_pdr.transaction.Executable;
 import server_pdr.utils.auth.JWTUtils;
-import server_pdr.utils.http.HttpUtils;
+import server_pdr.utils.http.ErrorResponseUtils;
 
 import javax.crypto.SecretKey;
 import java.util.HashMap;
@@ -26,11 +26,11 @@ public class JWTAccessCheck implements Executable {
         String authorization = headers.get("Authorization");
 
         if (authorization == null || authorization.isEmpty()) {
-            return HttpUtils.createUnauthorizedResponse("Token is null");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token is null");
         }
 
         if (!authorization.startsWith("Bearer ")) {
-            return HttpUtils.createUnauthorizedResponse("Token is invalid");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token is invalid");
         }
 
         String token = authorization.split(" ")[1];
@@ -43,13 +43,13 @@ public class JWTAccessCheck implements Executable {
 
             return null;
         } catch (ExpiredJwtException e) {
-            return HttpUtils.createUnauthorizedResponse("Token is expired");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token is expired");
         } catch (MalformedJwtException e) {
-            return HttpUtils.createUnauthorizedResponse("Token is malformed");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token is malformed");
         } catch (IllegalArgumentException e) {
-            return HttpUtils.createUnauthorizedResponse("Token or secret key isn't valid");
+            return ErrorResponseUtils.createUnauthorizedResponse("Token or secret key isn't valid");
         } catch (JwtException e) {
-            return HttpUtils.createUnauthorizedResponse("Unknown token exception");
+            return ErrorResponseUtils.createUnauthorizedResponse("Unknown token exception");
         }
     }
 }
