@@ -9,7 +9,7 @@ public enum Role {
 
     Role(int accessLevel, String name) {
         this.accessLevel = accessLevel;
-        this.name = name;
+        this.name = name.toLowerCase();
     }
 
     public int getAccessLevel() {
@@ -22,7 +22,7 @@ public enum Role {
 
     public static Role nameToRole(String name) {
         for (Role role : values()) {
-            if (role.getName().equals(name)) {
+            if (role.getName().equals(name.toLowerCase())) {
                 return role;
             }
         }

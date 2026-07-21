@@ -23,7 +23,7 @@ public class HttpUtils {
     public static final String SVG = "image/svg+xml";
     public static final String PDF = "application/pdf";
 
-    public static FullHttpResponse createResponse(int code, String message, byte[] body, String content_type) {
+    public static FullHttpResponse createResponse(int code, String message, byte[] body, String content_type) {//надо добавить условие, что если тело пустое, то content-length не передаётся
         FullHttpResponse response = new DefaultFullHttpResponse(
                 HttpVersion.HTTP_1_1,
                 new HttpResponseStatus(code, message),
@@ -34,6 +34,10 @@ public class HttpUtils {
         response.headers().set(HttpHeaderNames.CONTENT_TYPE, content_type);
 
         return response;
+    }
+
+    public static FullHttpResponse createNullResponse(int code, String message) {
+        return createResponse(code, message, new byte[0], PLAINTEXT);
     }
 
     public static FullHttpResponse createFileResponse(String file_name, String content_type) throws IOException {
