@@ -1,13 +1,14 @@
 package server_pdr.transaction.check;
 
-import io.netty.handler.codec.http.FullHttpRequest;
-import io.netty.handler.codec.http.FullHttpResponse;
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.database.dao.ClientDao;
 import server_pdr.database.entity.Client;
+import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
+import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.Executable;
 import server_pdr.utils.auth.PasswordUtils;
-import server_pdr.utils.http.NettyErrorResponseUtils;
+import server_pdr.utils.http.ErrorResponseUtils;
 
 import java.util.HashMap;
 import java.util.Optional;
@@ -29,7 +30,7 @@ public class AuthenticationCheck implements Executable {
     }
 
     @Override
-    public FullHttpResponse execute(FullHttpRequest request, HashMap<String, String> params) {
+    public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
         String name = params.get(nameField);
         String password = params.get(passwordField);
 
@@ -37,19 +38,19 @@ public class AuthenticationCheck implements Executable {
         params.remove(nameField);
 
         if (name == null || password == null) {
-            return NettyErrorResponseUtils.createBadRequestResponse("Missing name or password"); //Полей для авторизации нет
+            return ErrorResponseUtils.createBadRequestResponse("Missing name or password", responseFactory); //Полей для авторизации нет
         }
 
         Optional<Client> raw_client = jdbi.withExtension(ClientDao.class, dao -> dao.find_by_name(name));
 
         if (raw_client.isEmpty()) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Invalid name or password"); //Клиент не найден
+            return ErrorResponseUtils.createUnauthorizedResponse("Invalid name or password", responseFactory); //Клиент не найден
         }
 
         Client client = raw_client.get();
 
         if (!PasswordUtils.check(password, client.getPassword())) {
-            return NettyErrorResponseUtils.createUnauthorizedResponse("Invalid name or password"); //Пароль не подходит
+            return ErrorResponseUtils.createUnauthorizedResponse("Invalid name or password", responseFactory); //Пароль не подходит
         }
 
         params.put("id", String.valueOf(client.getId())); //Передаю айди клиента дальше
