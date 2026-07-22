@@ -5,6 +5,7 @@ import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;
 import io.netty.handler.codec.http.*;
 import server_pdr.server.connector.IHttpRequest;
+import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.server.connector.connectors.HttpResponseFactory;
 import server_pdr.server.connector.connectors.NettyHttpRequest;
@@ -27,9 +28,10 @@ public class HttpHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
         final String path = request.uri();
 
         try {
-            FullHttpResponse response = ((NettyHttpResponse) handler.execute(method, path, new NettyHttpRequest(request), responseFactory)).build();
+            IHttpResponse raw_response = handler.execute(method, path, new NettyHttpRequest(request), responseFactory);
 
-            if (response != null) {
+            if (raw_response != null) {
+                FullHttpResponse response = ((NettyHttpResponse) raw_response).build();
                 ctx.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
             }
             else {

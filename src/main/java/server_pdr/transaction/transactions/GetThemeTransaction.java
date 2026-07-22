@@ -4,12 +4,14 @@ import org.jdbi.v3.core.Jdbi;
 import server_pdr.Main;
 import server_pdr.database.dao.ThemeDao;
 import server_pdr.database.entity.Theme;
+import server_pdr.enums.Role;
 import server_pdr.server.connector.IHttpRequest;
 import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
+import server_pdr.transaction.check.AccessLevelCheck;
 import server_pdr.transaction.check.IntegerValidator;
-import server_pdr.transaction.check.JWTAccessCheck;
+import server_pdr.transaction.check.JwtAccessCheck;
 import server_pdr.utils.http.*;
 import server_pdr.utils.json.JsonUtils;
 
@@ -23,7 +25,8 @@ public class GetThemeTransaction extends AbstractTransaction {
         this.jdbi = jdbi;
 
         super.addCheck(new IntegerValidator("tid"));
-        super.addCheck(new JWTAccessCheck(Main.key));
+        super.addCheck(new JwtAccessCheck(Main.key));
+        super.addCheck(new AccessLevelCheck("client_role", Role.CLIENT));
     }
 
     @Override

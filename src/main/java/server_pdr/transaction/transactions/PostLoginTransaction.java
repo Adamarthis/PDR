@@ -29,7 +29,12 @@ public class PostLoginTransaction extends AbstractTransaction {
 
     @Override
     public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
-        String sessionKey = SessionUtils.generate(Long.parseLong(params.get("id")), "user", expireDelay, jdbi); //Сессия на сутки
+        String sessionKey = SessionUtils.generate(
+                Long.parseLong(params.get("client_id")),
+                params.get("client_role"),
+                expireDelay,
+                jdbi
+        ); //Сессия на сутки
 
         return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(new SessionKeyDto(sessionKey)), ContentType.JSON, responseFactory);
     }

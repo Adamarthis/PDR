@@ -7,7 +7,7 @@ import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.util.Date;
 
-public class JWTUtils {
+public class JwtUtils {
     public static String generate(String id, String role, long expireDelay, SecretKey secretKey) {
         return Jwts.builder()
                 .subject(id)

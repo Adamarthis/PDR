@@ -7,7 +7,7 @@ import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.SessionAccessCheck;
-import server_pdr.utils.auth.JWTUtils;
+import server_pdr.utils.auth.JwtUtils;
 import server_pdr.utils.http.ContentType;
 import server_pdr.utils.http.HttpResponseUtils;
 import server_pdr.utils.json.JsonUtils;
@@ -28,7 +28,7 @@ public class PostRefreshTransaction extends AbstractTransaction {
 
     @Override
     public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
-        String token = JWTUtils.generate(params.get("client_id"), params.get("client_role"), expireDelay, secretKey);
+        String token = JwtUtils.generate(params.get("client_id"), params.get("client_role"), expireDelay, secretKey);
 
         return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(new TokenDto(token)), ContentType.JSON, responseFactory);
     }

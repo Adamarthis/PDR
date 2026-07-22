@@ -53,7 +53,8 @@ public class AuthenticationCheck implements Executable {
             return ErrorResponseUtils.createUnauthorizedResponse("Invalid name or password", responseFactory); //Пароль не подходит
         }
 
-        params.put("id", String.valueOf(client.getId())); //Передаю айди клиента дальше
+        params.put("client_id", String.valueOf(client.getId())); //Передаю айди клиента дальше
+        params.put("client_role", String.valueOf(client.getRole()));
 
         return null; //Успешно
     }

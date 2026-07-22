@@ -6,16 +6,16 @@ import server_pdr.server.connector.IHttpRequest;
 import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.Executable;
-import server_pdr.utils.auth.JWTUtils;
+import server_pdr.utils.auth.JwtUtils;
 import server_pdr.utils.http.ErrorResponseUtils;
 
 import javax.crypto.SecretKey;
 import java.util.HashMap;
 
-public class JWTAccessCheck implements Executable {
+public class JwtAccessCheck implements Executable {
     private final SecretKey secretKey;
 
-    public JWTAccessCheck(SecretKey secretKey) {
+    public JwtAccessCheck(SecretKey secretKey) {
         this.secretKey = secretKey;
     }
 
@@ -31,10 +31,11 @@ public class JWTAccessCheck implements Executable {
             return ErrorResponseUtils.createUnauthorizedResponse("Token is invalid", responseFactory);
         }
 
-        String token = authorization.split(" ")[1];
+        //String token = authorization.split(" ")[1];
+        String token = authorization.substring(7).trim();
 
         try {
-            SessionDto sessionDto = JWTUtils.parse(token, secretKey);
+            SessionDto sessionDto = JwtUtils.parse(token, secretKey);
 
             params.put("client_id", sessionDto.id());
             params.put("client_role", sessionDto.role());

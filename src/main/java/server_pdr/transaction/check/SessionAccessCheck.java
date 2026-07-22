@@ -32,7 +32,8 @@ public class SessionAccessCheck implements Executable {
             return ErrorResponseUtils.createUnauthorizedResponse("Session key is invalid", responseFactory);
         }
 
-        String sessionKey = authorization.split(" ")[1];
+        //String sessionKey = authorization.split(" ")[1];
+        String sessionKey = authorization.substring(7).trim();
 
         try {
             Session session = SessionUtils.get(sessionKey, jdbi);
