@@ -15,9 +15,12 @@ import java.util.HashMap;
 
 public class SessionAccessCheck implements Executable {
     private final Jdbi jdbi;
+    private final String idField, roleField;
 
-    public SessionAccessCheck(Jdbi jdbi) {
+    public SessionAccessCheck(Jdbi jdbi, String idField, String roleField) {
         this.jdbi = jdbi;
+        this.idField = idField;
+        this.roleField = roleField;
     }
 
     @Override
@@ -38,8 +41,8 @@ public class SessionAccessCheck implements Executable {
         try {
             Session session = SessionUtils.get(sessionKey, jdbi);
 
-            params.put("client_id", session.getClientId().toString());
-            params.put("client_role", session.getRole());
+            params.put(idField, session.getClientId().toString());
+            params.put(roleField, session.getRole());
 
             return null;
         }

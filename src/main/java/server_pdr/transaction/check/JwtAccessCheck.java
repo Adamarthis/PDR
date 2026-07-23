@@ -14,8 +14,11 @@ import java.util.HashMap;
 
 public class JwtAccessCheck implements Executable {
     private final SecretKey secretKey;
+    private final String idField, roleField;
 
-    public JwtAccessCheck(SecretKey secretKey) {
+    public JwtAccessCheck(String idField, String roleField, SecretKey secretKey) {
+        this.idField = idField;
+        this.roleField = roleField;
         this.secretKey = secretKey;
     }
 
@@ -24,11 +27,11 @@ public class JwtAccessCheck implements Executable {
         String authorization = request.getHeader("Authorization");
 
         if (authorization == null || authorization.isEmpty()) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Token is null", responseFactory);
+            return ErrorResponseUtils.createUnauthorizedResponse("Jwt token is null", responseFactory);
         }
 
         if (!authorization.startsWith("Bearer ")) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Token is invalid", responseFactory);
+            return ErrorResponseUtils.createUnauthorizedResponse("Jwt token is invalid", responseFactory);
         }
 
         //String token = authorization.split(" ")[1];
@@ -37,18 +40,18 @@ public class JwtAccessCheck implements Executable {
         try {
             SessionDto sessionDto = JwtUtils.parse(token, secretKey);
 
-            params.put("client_id", sessionDto.id());
-            params.put("client_role", sessionDto.role());
+            params.put(idField, sessionDto.id());
+            params.put(roleField, sessionDto.role());
 
             return null;
         } catch (ExpiredJwtException e) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Token is expired", responseFactory);
+            return ErrorResponseUtils.createUnauthorizedResponse("Jwt token is expired", responseFactory);
         } catch (MalformedJwtException e) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Token is malformed", responseFactory);
+            return ErrorResponseUtils.createUnauthorizedResponse("Jwt token is malformed", responseFactory);
         } catch (IllegalArgumentException e) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Token or secret key isn't valid", responseFactory);
+            return ErrorResponseUtils.createUnauthorizedResponse("Jwt token or secret key isn't valid", responseFactory);
         } catch (JwtException e) {
-            return ErrorResponseUtils.createUnauthorizedResponse("Unknown token exception", responseFactory);
+            return ErrorResponseUtils.createUnauthorizedResponse("Unknown jwt token exception", responseFactory);
         }
     }
 }

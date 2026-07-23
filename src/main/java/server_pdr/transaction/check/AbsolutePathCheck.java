@@ -9,6 +9,7 @@ import server_pdr.utils.http.ErrorResponseUtils;
 
 import java.util.HashMap;
 
+@Deprecated
 public class AbsolutePathCheck implements Executable {
     private final String field;
 

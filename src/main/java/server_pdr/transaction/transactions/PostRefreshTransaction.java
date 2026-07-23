@@ -17,18 +17,35 @@ import java.util.HashMap;
 
 public class PostRefreshTransaction extends AbstractTransaction {
     private final long expireDelay;
+    private final String idField, roleField;
     private final SecretKey secretKey;
 
-    public PostRefreshTransaction(Jdbi jdbi, long expireDelay, SecretKey secretKey) {
+    public PostRefreshTransaction(Jdbi jdbi, String idField, String roleField, long expireDelay, SecretKey secretKey) {
+        this.idField = idField;
+        this.roleField = roleField;
         this.expireDelay = expireDelay;
         this.secretKey = secretKey;
 
-        super.addCheck(new SessionAccessCheck(jdbi));
+        super.addCheck(new SessionAccessCheck(jdbi, idField, roleField));
+    }
+
+    public PostRefreshTransaction(Jdbi jdbi, long expireDelay, SecretKey secretKey) {
+        this.idField = "client_id";
+        this.roleField = "client_role";
+        this.expireDelay = expireDelay;
+        this.secretKey = secretKey;
+
+        super.addCheck(new SessionAccessCheck(jdbi, idField, roleField));
     }
 
     @Override
     public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
-        String token = JwtUtils.generate(params.get("client_id"), params.get("client_role"), expireDelay, secretKey);
+        String token = JwtUtils.generate(
+                params.get(idField),
+                params.get(roleField),
+                expireDelay,
+                secretKey
+        );
 
         return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(new TokenDto(token)), ContentType.JSON, responseFactory);
     }

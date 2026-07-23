@@ -23,7 +23,7 @@ public class AccessLevelCheck implements Executable {
         String roleName = params.get(roleField);
 
         if (roleName == null) {
-            return ErrorResponseUtils.createBadRequestResponse("Role name are not specified", responseFactory); //Роль не указана
+            return ErrorResponseUtils.createBadRequestResponse("Role name is not specified", responseFactory); //Роль не указана
         }
 
         Role role = Role.nameToRole(roleName);
@@ -33,7 +33,7 @@ public class AccessLevelCheck implements Executable {
         }
 
         if (role.getAccessLevel() < requiredRole.getAccessLevel()) {
-            return ErrorResponseUtils.createAccessDeniedResponse("Access denied. To make it you must be '" + requiredRole.getName() + "', or higher", responseFactory); //access denied
+            return ErrorResponseUtils.createAccessDeniedResponse("Access denied. To do that you must be '" + requiredRole.getName() + "' or higher", responseFactory); //access denied
         }
 
         return null;

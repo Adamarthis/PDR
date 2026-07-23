@@ -15,17 +15,14 @@ import java.util.Optional;
 
 public class AuthenticationCheck implements Executable {
     private final String nameField, passwordField;
+    private final String idField, roleField;
     private final Jdbi jdbi;
 
-    public AuthenticationCheck(Jdbi jdbi) {
-        this.jdbi = jdbi;
-        this.nameField = "name";
-        this.passwordField = "password";
-    }
-
-    public AuthenticationCheck(String nameField, String passwordField, Jdbi jdbi) {
+    public AuthenticationCheck(String nameField, String passwordField, String idField, String roleField, Jdbi jdbi) {
         this.nameField = nameField;
         this.passwordField = passwordField;
+        this.idField = idField;
+        this.roleField = roleField;
         this.jdbi = jdbi;
     }
 
@@ -53,8 +50,8 @@ public class AuthenticationCheck implements Executable {
             return ErrorResponseUtils.createUnauthorizedResponse("Invalid name or password", responseFactory); //Пароль не подходит
         }
 
-        params.put("client_id", String.valueOf(client.getId())); //Передаю айди клиента дальше
-        params.put("client_role", String.valueOf(client.getRole()));
+        params.put(idField, String.valueOf(client.getId())); //Передаю айди клиента дальше
+        params.put(roleField, String.valueOf(client.getRole()));
 
         return null; //Успешно
     }

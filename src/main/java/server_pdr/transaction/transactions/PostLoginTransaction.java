@@ -17,21 +17,34 @@ import java.util.HashMap;
 
 public class PostLoginTransaction extends AbstractTransaction {
     private final Jdbi jdbi;
+    private final String idField, roleField;
     private final long expireDelay;
 
-    public PostLoginTransaction(Jdbi jdbi, long expireDelay) {
+    public PostLoginTransaction(Jdbi jdbi, String idField, String roleField, long expireDelay) {
         this.jdbi = jdbi;
+        this.idField = idField;
+        this.roleField = roleField;
         this.expireDelay = expireDelay;
 
         super.addCheck(new RequiredBodyParamsCheck(new String[] {"name", "password"}));
-        super.addCheck(new AuthenticationCheck("name", "password", jdbi));
+        super.addCheck(new AuthenticationCheck("name", "password", idField, roleField, jdbi));
+    }
+
+    public PostLoginTransaction(Jdbi jdbi, long expireDelay) {
+        this.jdbi = jdbi;
+        this.idField = "client_id";
+        this.roleField = "client_role";
+        this.expireDelay = expireDelay;
+
+        super.addCheck(new RequiredBodyParamsCheck(new String[] {"name", "password"}));
+        super.addCheck(new AuthenticationCheck("name", "password", idField, roleField, jdbi));
     }
 
     @Override
     public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
         String sessionKey = SessionUtils.generate(
-                Long.parseLong(params.get("client_id")),
-                params.get("client_role"),
+                Long.parseLong(params.get(idField)),
+                params.get(roleField),
                 expireDelay,
                 jdbi
         ); //Сессия на сутки

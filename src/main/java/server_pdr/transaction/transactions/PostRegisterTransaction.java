@@ -29,7 +29,7 @@ public class PostRegisterTransaction extends AbstractTransaction {
         this.roleField = roleField;
         this.jdbi = jdbi;
 
-        super.addCheck(new RequiredBodyParamsCheck(new String[]{"name", "password", "role"}));
+        super.addCheck(new RequiredBodyParamsCheck(new String[]{nameField, passwordField, roleField}));
     }
 
     @Override
