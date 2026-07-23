@@ -17,7 +17,10 @@ public class NettyHttpResponseUtils {
         );
 
         response.headers().set(HttpHeaderNames.CONTENT_LENGTH, response.content().readableBytes());
-        response.headers().set(HttpHeaderNames.CONTENT_TYPE, contentType);
+
+        if (body.length != 0) {
+            response.headers().set(HttpHeaderNames.CONTENT_TYPE, contentType);
+        }
 
         return response;
     }

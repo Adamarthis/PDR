@@ -15,6 +15,13 @@ public class Answer {
         this.is_correct = is_correct;
     }
 
+    public Answer(int id, int qid, String text, boolean is_correct) {
+        this.id = id;
+        this.qid = qid;
+        this.text = text;
+        this.is_correct = is_correct;
+    }
+
     public int getId() {
         return id;
     }

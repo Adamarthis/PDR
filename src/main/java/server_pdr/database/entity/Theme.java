@@ -12,6 +12,11 @@ public class Theme {
         this.description = description;
     }
 
+    public Theme(int id, String description) {
+        this.id = id;
+        this.description = description;
+    }
+
     public int getId() {
         return id;
     }

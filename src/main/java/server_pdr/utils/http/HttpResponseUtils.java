@@ -13,4 +13,8 @@ public class HttpResponseUtils {
     public static IHttpResponse createFileResponse(String fileName, String contentType, IHttpResponseFactory responseFactory) throws Exception {
         return responseFactory.create().setCode(200).setMessage("OK").setBody(FileUtils.getBytes(fileName)).setContentType(contentType);
     }
+
+    public static IHttpResponse createEmptyResponse(IHttpResponseFactory responseFactory) throws Exception {
+        return responseFactory.create().setCode(200).setMessage("OK").setBody(new byte[0]);
+    }
 }

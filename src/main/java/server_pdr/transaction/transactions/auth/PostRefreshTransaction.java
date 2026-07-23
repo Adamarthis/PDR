@@ -1,4 +1,4 @@
-package server_pdr.transaction.transactions.post;
+package server_pdr.transaction.transactions.auth;
 
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.database.dto.TokenDto;

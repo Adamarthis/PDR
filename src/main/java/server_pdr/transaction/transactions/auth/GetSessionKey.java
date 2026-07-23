@@ -1,4 +1,4 @@
-package server_pdr.transaction.transactions.get;
+package server_pdr.transaction.transactions.auth;
 
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.server.connector.IHttpRequest;

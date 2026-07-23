@@ -2,6 +2,7 @@ package server_pdr.database.dao;
 
 import org.jdbi.v3.sqlobject.config.RegisterBeanMapper;
 import org.jdbi.v3.sqlobject.customizer.Bind;
+import org.jdbi.v3.sqlobject.statement.GetGeneratedKeys;
 import org.jdbi.v3.sqlobject.statement.SqlQuery;
 import org.jdbi.v3.sqlobject.statement.SqlUpdate;
 import server_pdr.database.entity.Theme;
@@ -24,7 +25,11 @@ public interface ThemeDao {
     List<Theme> find_all();
 
     @SqlUpdate("INSERT INTO theme (description) VALUES (:description)")
-    void insert(@Bind("description") String description);
+    @GetGeneratedKeys
+    int insert(@Bind("description") String description);
+
+    @SqlUpdate("UPDATE theme SET description = :description WHERE id = :id")
+    boolean update(@Bind("id") int id, @Bind("description") String description);
 
     @SqlUpdate("DELETE FROM theme WHERE id = :id")
     int delete_by_id(@Bind("id") int id);

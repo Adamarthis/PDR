@@ -9,11 +9,10 @@ import server_pdr.utils.http.ErrorResponseUtils;
 
 import java.util.HashMap;
 
-@Deprecated
-public class AbsolutePathCheck implements Executable {
+public class FileNameCheck implements Executable {
     private final String field;
 
-    public AbsolutePathCheck(String field) {
+    public FileNameCheck(String field) {
         this.field = field;
     }
 
@@ -21,11 +20,11 @@ public class AbsolutePathCheck implements Executable {
     public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
         String name = params.get(field);
 
-        if (!FileUtils.isValidFileName(name)) {
-            return ErrorResponseUtils.createNotFoundResponse("File not found", responseFactory);
+        if (!FileUtils.fileNameIsValid(name)) {
+            return ErrorResponseUtils.createNotFoundResponse("File's name is invalid", responseFactory);
         }
 
-        if (!FileUtils.existsInAllowedDir(name)) {
+        if (!FileUtils.fileNameExists(name)) {
             return ErrorResponseUtils.createNotFoundResponse("File not found", responseFactory);
         }
 

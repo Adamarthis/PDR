@@ -2,7 +2,9 @@ package server_pdr.transaction.transactions.resources.delete;
 
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.Main;
+import server_pdr.database.dao.AnswerDao;
 import server_pdr.database.dao.QuestionDao;
+import server_pdr.database.entity.Answer;
 import server_pdr.database.entity.Question;
 import server_pdr.enums.Role;
 import server_pdr.server.connector.IHttpRequest;
@@ -20,31 +22,31 @@ import server_pdr.utils.json.JsonUtils;
 import java.util.HashMap;
 import java.util.Optional;
 
-public class DeleteQuestionTransaction extends AbstractTransaction {
+public class DeleteAnswerTransaction extends AbstractTransaction {
     private final Jdbi jdbi;
 
-    public DeleteQuestionTransaction(Jdbi jdbi) {
+    public DeleteAnswerTransaction(Jdbi jdbi) {
         this.jdbi = jdbi;
 
-        super.addCheck(new IntegerValidator("qid"));
+        super.addCheck(new IntegerValidator("aid"));
         super.addCheck(new JwtAccessCheck("client_id", "client_role", Main.key));
         super.addCheck(new AccessLevelCheck("client_role", Role.ADMIN));
     }
 
     @Override
     public IHttpResponse execute(IHttpRequest request, HashMap<String, String> params, IHttpResponseFactory responseFactory) throws Exception {
-        final int id = Integer.parseInt(params.get("qid"));
+        final int id = Integer.parseInt(params.get("aid"));
 
-        Optional<Question> raw_question = jdbi.withExtension(QuestionDao.class, dao->dao.find_by_id(id));
+        Optional<Answer> raw_answer = jdbi.withExtension(AnswerDao.class, dao->dao.find_by_id(id));
 
-        if (raw_question.isEmpty()) {
-            return ErrorResponseUtils.createNotFoundResponse("Question " + id + " was not found", responseFactory);
+        if (raw_answer.isEmpty()) {
+            return ErrorResponseUtils.createNotFoundResponse("Answer " + id + " was not found", responseFactory);
         }
 
-        Question question = raw_question.get();
+        Answer answer = raw_answer.get();
 
-        jdbi.useExtension(QuestionDao.class, dao->dao.delete_by_id(id));
+        jdbi.useExtension(AnswerDao.class, dao->dao.delete_by_id(id));
 
-        return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(question), ContentType.JSON, responseFactory);
+        return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(answer), ContentType.JSON, responseFactory);
     }
 }

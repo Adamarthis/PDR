@@ -14,6 +14,13 @@ public class Question {
         this.image_path = image_path;
     }
 
+    public Question(int id, int tid, String description, String image_path) {
+        this.id = id;
+        this.tid = tid;
+        this.description = description;
+        this.image_path = image_path;
+    }
+
     public int getId() {
         return id;
     }

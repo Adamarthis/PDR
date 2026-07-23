@@ -1,4 +1,4 @@
-package server_pdr.transaction.transactions.get;
+package server_pdr.transaction.transactions.resources.get;
 
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.Main;

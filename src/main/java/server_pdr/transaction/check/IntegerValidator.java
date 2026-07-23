@@ -25,7 +25,7 @@ public class IntegerValidator implements Executable {
             return null;
         }
         catch (NumberFormatException e) {
-            return ErrorResponseUtils.createNotFoundResponse("Field's value is not an integer", responseFactory);
+            return ErrorResponseUtils.createNotFoundResponse("Field's value of '" + field + "' is not an integer", responseFactory);
         }
     }
 }
