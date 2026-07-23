@@ -14,7 +14,10 @@ import org.jdbi.v3.sqlobject.SqlObjectPlugin;
 import server_pdr.configs.DatabaseConfig;
 import server_pdr.server.handler.HttpHandler;
 import server_pdr.transaction.TransactionHandler;
-import server_pdr.transaction.transactions.*;
+import server_pdr.transaction.transactions.get.*;
+import server_pdr.transaction.transactions.post.PostLoginTransaction;
+import server_pdr.transaction.transactions.post.PostRefreshTransaction;
+import server_pdr.transaction.transactions.post.PostRegisterTransaction;
 
 import javax.crypto.SecretKey;
 

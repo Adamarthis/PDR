@@ -1,4 +1,4 @@
-package server_pdr.transaction.transactions;
+package server_pdr.transaction.transactions.get;
 
 import server_pdr.Main;
 import server_pdr.enums.Role;
