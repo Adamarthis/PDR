@@ -20,6 +20,7 @@ import server_pdr.transaction.transactions.auth.PostLoginTransaction;
 import server_pdr.transaction.transactions.auth.PostRefreshTransaction;
 import server_pdr.transaction.transactions.auth.PostRegisterTransaction;
 import server_pdr.transaction.transactions.resources.delete.DeleteAnswerTransaction;
+import server_pdr.transaction.transactions.resources.delete.DeleteImageTransaction;
 import server_pdr.transaction.transactions.resources.delete.DeleteQuestionTransaction;
 import server_pdr.transaction.transactions.resources.delete.DeleteThemeTransaction;
 import server_pdr.transaction.transactions.resources.get.GetAnswerTransaction;
@@ -27,6 +28,7 @@ import server_pdr.transaction.transactions.resources.get.GetImageTransaction;
 import server_pdr.transaction.transactions.resources.get.GetQuestionTransaction;
 import server_pdr.transaction.transactions.resources.get.GetThemeTransaction;
 import server_pdr.transaction.transactions.resources.post.PostAnswerTransaction;
+import server_pdr.transaction.transactions.resources.post.PostImageTransaction;
 import server_pdr.transaction.transactions.resources.post.PostQuestionTransaction;
 import server_pdr.transaction.transactions.resources.post.PostThemeTransaction;
 import server_pdr.transaction.transactions.resources.put.PutAnswerTransaction;
@@ -56,6 +58,7 @@ public class Main {
         handler.register("POST", "/question", new PostQuestionTransaction(jdbi));
         handler.register("POST", "/answer", new PostAnswerTransaction(jdbi));
         handler.register("POST", "/theme", new PostThemeTransaction(jdbi));
+        handler.register("POST", "/image", new PostImageTransaction());
 
         //put
         handler.register("PUT", "/answer/{aid}", new PutAnswerTransaction(jdbi));
@@ -66,6 +69,7 @@ public class Main {
         handler.register("DELETE", "/answer/{aid}", new DeleteAnswerTransaction(jdbi));
         handler.register("DELETE", "/question/{qid}", new DeleteQuestionTransaction(jdbi));
         handler.register("DELETE", "/theme/{tid}", new DeleteThemeTransaction(jdbi));
+        handler.register("DELETE", "/image/{image_path}", new DeleteImageTransaction());
 
         //auth
         handler.register("POST", "/refresh", new PostRefreshTransaction(jdbi, 60 * 60, Main.key));//Возможно сделать POST-командой

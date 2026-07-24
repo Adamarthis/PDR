@@ -24,9 +24,9 @@ public class GetQuestionTransaction extends AbstractTransaction {
     public GetQuestionTransaction(Jdbi jdbi) {
         this.jdbi = jdbi;
 
-        super.addCheck(new IntegerValidator("qid"));
         super.addCheck(new JwtAccessCheck("client_id", "client_role", Main.key));
         super.addCheck(new AccessLevelCheck("client_role", Role.CLIENT));
+        super.addCheck(new IntegerValidator("qid"));
     }
 
     @Override

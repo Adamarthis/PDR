@@ -21,7 +21,7 @@ public class FileNameCheck implements Executable {
         String name = params.get(field);
 
         if (!FileUtils.fileNameIsValid(name)) {
-            return ErrorResponseUtils.createNotFoundResponse("File's name is invalid", responseFactory);
+            return ErrorResponseUtils.createNotFoundResponse("File's name is invalid. File name pattern: " + FileUtils.SAFE_FILENAME_PATTERN_STRING, responseFactory);
         }
 
         if (!FileUtils.fileNameExists(name)) {

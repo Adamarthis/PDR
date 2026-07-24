@@ -24,6 +24,10 @@ public class ErrorResponseUtils {
         return createErrorResponse(400, "Bad request", message, responseFactory);
     }
 
+    public static IHttpResponse createInternalServerError(String message, IHttpResponseFactory responseFactory) throws Exception {
+        return createErrorResponse(500, "Internal server error", message, responseFactory);
+    }
+
     private static IHttpResponse createErrorResponse(int code, String statusText, String message, IHttpResponseFactory responseFactory) throws Exception {
         String json = JsonUtils.toJson(new ExceptionMessageDto(message));
         return HttpResponseUtils.createTextResponse(code, statusText, json, ContentType.JSON, responseFactory);

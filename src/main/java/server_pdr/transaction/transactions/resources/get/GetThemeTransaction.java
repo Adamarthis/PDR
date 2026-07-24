@@ -24,9 +24,9 @@ public class GetThemeTransaction extends AbstractTransaction {
     public GetThemeTransaction(Jdbi jdbi) {
         this.jdbi = jdbi;
 
-        super.addCheck(new IntegerValidator("tid"));
         super.addCheck(new JwtAccessCheck("client_id", "client_role", Main.key));
         super.addCheck(new AccessLevelCheck("client_role", Role.CLIENT));
+        super.addCheck(new IntegerValidator("tid"));
     }
 
     @Override
