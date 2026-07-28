@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h3>Добро пожаловать, <span th:text="${name}">Пользователь</span>!</h3>
+<p>Для завершения регистрации нажмите на кнопку ниже:</p>
+<a th:href="${link}" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+    Подтвердить email
+</a>
+<div th:text="@{'current time: ' + ${time}}"></div>
+</body>
+</html>

@@ -8,14 +8,13 @@ import java.io.InputStream;
 import java.util.Properties;
 
 public class DatabaseConfig {
-    private static final Properties properties = new Properties();
+    private static final Properties properties;
 
     static {
-        try (InputStream input = new FileInputStream("database_config.properties")) {
-            properties.load(input);
-        } catch (IOException ex) {
-            System.err.println(ex.getMessage());
-            System.exit(1);
+        try {
+            properties = ConfigLoader.load("database_config.properties");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 

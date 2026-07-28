@@ -3,7 +3,7 @@ package server_pdr.utils.http;
 public final class ContentType {
     public static final String PLAINTEXT = "text/plain";
     public static final String JSON = "application/json";
-    public static final String HTML = "text/html";
+    public static final String HTML = "text/html; charset=utf-8";
     public static final String XML = "application/xml";
     public static final String FORM_URLENCODED = "application/x-www-form-urlencoded";
     public static final String MULTIPART_FORM_DATA = "multipart/form-data";
