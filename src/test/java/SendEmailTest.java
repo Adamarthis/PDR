@@ -32,14 +32,12 @@ public class SendEmailTest {
         try (MailTransport transport = new MailTransport(session)) {
             transport.connect();
 
-            Message message = builder
+            transport.send(builder
                     .setFrom(from, name)
                     .setRecipients("ivankapkan2007@gmail.com")//adam.kovalchuk228@gmail.com
                     .setSubject("Привет")
                     .setContent(templator.parse(template), ContentType.HTML)
-                    .build();
-
-            transport.send(message);
+                    .build());
         } catch (MessagingException | UnsupportedEncodingException e) {
             throw new RuntimeException(e);
         }

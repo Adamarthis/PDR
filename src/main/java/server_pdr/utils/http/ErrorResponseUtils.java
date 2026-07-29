@@ -24,6 +24,10 @@ public class ErrorResponseUtils {
         return createErrorResponse(400, "Bad request", message, responseFactory);
     }
 
+    public static IHttpResponse createTooManyRequestsResponse(String message, IHttpResponseFactory responseFactory) throws Exception {
+        return createErrorResponse(429, "Too Many Requests", message, responseFactory);
+    }
+
     public static IHttpResponse createInternalServerError(String message, IHttpResponseFactory responseFactory) throws Exception {
         return createErrorResponse(500, "Internal server error", message, responseFactory);
     }

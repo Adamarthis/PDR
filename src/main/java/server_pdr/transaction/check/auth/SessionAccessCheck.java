@@ -1,4 +1,4 @@
-package server_pdr.transaction.check;
+package server_pdr.transaction.check.auth;
 
 import org.jdbi.v3.core.Jdbi;
 import server_pdr.database.entity.Session;

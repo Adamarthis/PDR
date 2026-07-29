@@ -6,7 +6,7 @@ import server_pdr.server.connector.IHttpRequest;
 import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
-import server_pdr.transaction.check.SessionAccessCheck;
+import server_pdr.transaction.check.auth.SessionAccessCheck;
 import server_pdr.utils.auth.JwtUtils;
 import server_pdr.utils.http.ContentType;
 import server_pdr.utils.http.HttpResponseUtils;

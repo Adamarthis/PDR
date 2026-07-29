@@ -5,7 +5,7 @@ import java.time.Instant;
 public class Client {
     private int id;
     private String name, password, role;
-    private Instant signup_date;
+    private Instant signupDate;
 
     public Client() {
 
@@ -43,12 +43,12 @@ public class Client {
         this.role = role;
     }
 
-    public Instant getSignup_date() {
-        return signup_date;
+    public Instant getSignupDate() {
+        return signupDate;
     }
 
-    public void setSignup_date(Instant signup_date) {
-        this.signup_date = signup_date;
+    public void setSignupDate(Instant signupDate) {
+        this.signupDate = signupDate;
     }
 
     @Override
@@ -59,7 +59,7 @@ public class Client {
                 ", name: " + name +
                 ", password: " + password +
                 ", role: " + role +
-                ", signup_date: " + signup_date +
+                ", signup_date: " + signupDate +
                 "]";
     }
 }

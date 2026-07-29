@@ -1,24 +1,13 @@
 package server_pdr.database.entity;
 
-import org.jdbi.v3.core.mapper.reflect.ColumnName;
-
 import java.time.Instant;
 
 public class Session {
-    @ColumnName("session_key")
     private String sessionKey;
-
-    @ColumnName("client_id")
     private Long clientId;
-
     private String role;
-
-    @ColumnName("issued_at")
     private Instant issuedAt;
-
-    @ColumnName("expire_at")
     private Instant expireAt;
-
     private boolean revoked;
 
     public Session() {

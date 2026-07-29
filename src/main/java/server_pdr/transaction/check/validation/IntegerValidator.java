@@ -1,4 +1,4 @@
-package server_pdr.transaction.check;
+package server_pdr.transaction.check.validation;
 
 import server_pdr.server.connector.IHttpRequest;
 import server_pdr.server.connector.IHttpResponse;

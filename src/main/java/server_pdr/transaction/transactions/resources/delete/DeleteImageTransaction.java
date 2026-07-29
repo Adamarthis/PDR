@@ -1,10 +1,7 @@
 package server_pdr.transaction.transactions.resources.delete;
 
-import org.jdbi.v3.core.Jdbi;
 import server_pdr.Main;
-import server_pdr.database.dao.ThemeDao;
 import server_pdr.database.entity.Image;
-import server_pdr.database.entity.Theme;
 import server_pdr.enums.Role;
 import server_pdr.server.connector.IHttpRequest;
 import server_pdr.server.connector.IHttpResponse;
@@ -12,8 +9,7 @@ import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.AccessLevelCheck;
 import server_pdr.transaction.check.FileNameCheck;
-import server_pdr.transaction.check.IntegerValidator;
-import server_pdr.transaction.check.JwtAccessCheck;
+import server_pdr.transaction.check.auth.JwtAccessCheck;
 import server_pdr.utils.file.FileUtils;
 import server_pdr.utils.http.ContentType;
 import server_pdr.utils.http.ErrorResponseUtils;
@@ -22,7 +18,6 @@ import server_pdr.utils.json.JsonUtils;
 
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.Optional;
 
 public class DeleteImageTransaction extends AbstractTransaction {
     public DeleteImageTransaction() {

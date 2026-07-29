@@ -2,7 +2,7 @@ package server_pdr.database.entity;
 
 public class Question {
     private int id, tid;
-    private String description, image_path;
+    private String description, imagePath;
 
     public Question() {
 
@@ -11,14 +11,14 @@ public class Question {
     public Question(int tid, String description, String image_path) {
         this.tid = tid;
         this.description = description;
-        this.image_path = image_path;
+        this.imagePath = image_path;
     }
 
     public Question(int id, int tid, String description, String image_path) {
         this.id = id;
         this.tid = tid;
         this.description = description;
-        this.image_path = image_path;
+        this.imagePath = image_path;
     }
 
     public int getId() {
@@ -45,12 +45,12 @@ public class Question {
         this.description = description;
     }
 
-    public String getImage_path() {
-        return image_path;
+    public String getImagePath() {
+        return imagePath;
     }
 
-    public void setImage_path(String image_path) {
-        this.image_path = image_path;
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 
     @Override
@@ -60,7 +60,7 @@ public class Question {
                 "id: " + id +
                 ", tid: " + tid +
                 ", description: " + description +
-                ", image_path: " + image_path +
+                ", image_path: " + imagePath +
                 "]";
     }
 }

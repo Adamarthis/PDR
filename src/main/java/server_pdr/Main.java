@@ -1,6 +1,5 @@
 package server_pdr;
 
-import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.*;
@@ -10,15 +9,20 @@ import io.netty.channel.socket.nio.NioServerSocketChannel;
 import io.netty.handler.codec.http.HttpObjectAggregator;
 import io.netty.handler.codec.http.HttpServerCodec;
 
+import jakarta.mail.MessagingException;
+import jakarta.mail.Session;
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.sqlobject.SqlObjectPlugin;
 import server_pdr.configs.DatabaseConfig;
+import server_pdr.configs.EmailConfig;
+import server_pdr.enums.Role;
+import server_pdr.mail.transport.MailTransport;
 import server_pdr.server.handler.HttpHandler;
+import server_pdr.templator.Templator;
 import server_pdr.transaction.TransactionHandler;
-import server_pdr.transaction.transactions.auth.GetSessionKey;
-import server_pdr.transaction.transactions.auth.PostLoginTransaction;
-import server_pdr.transaction.transactions.auth.PostRefreshTransaction;
-import server_pdr.transaction.transactions.auth.PostRegisterTransaction;
+import server_pdr.transaction.transactions.auth.*;
+import server_pdr.transaction.transactions.auth.registration.PostRegisterConfirmTransaction;
+import server_pdr.transaction.transactions.auth.registration.PostRegisterCreateTransaction;
 import server_pdr.transaction.transactions.resources.delete.DeleteAnswerTransaction;
 import server_pdr.transaction.transactions.resources.delete.DeleteImageTransaction;
 import server_pdr.transaction.transactions.resources.delete.DeleteQuestionTransaction;
@@ -34,6 +38,7 @@ import server_pdr.transaction.transactions.resources.post.PostThemeTransaction;
 import server_pdr.transaction.transactions.resources.put.PutAnswerTransaction;
 import server_pdr.transaction.transactions.resources.put.PutQuestionTransaction;
 import server_pdr.transaction.transactions.resources.put.PutThemeTransaction;
+import server_pdr.utils.mail.MailSessionUtils;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -41,8 +46,15 @@ import java.nio.charset.StandardCharsets;
 public class Main {
     //public static final SecretKey key = Jwts.SIG.HS256.key().build();
     public static final SecretKey key = Keys.hmacShaKeyFor("твой_очень_длинный_секретный_ключ_минимум_32_байта".getBytes(StandardCharsets.UTF_8));
+    public static final Templator templator = new Templator();
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws InterruptedException, MessagingException {
+        final String mailName = EmailConfig.getName(), mailFrom = EmailConfig.getFrom(), mailPassword = EmailConfig.getPassword();
+
+        Session session = MailSessionUtils.auth(EmailConfig.getProperties(), mailFrom, mailPassword);
+        MailTransport transport = new MailTransport(session);
+        transport.connect();
+
         Jdbi jdbi = Jdbi.create(DatabaseConfig.getDbUrl(), DatabaseConfig.getDbUser(), DatabaseConfig.getDbPassword());
         jdbi.installPlugin(new SqlObjectPlugin());
 
@@ -74,7 +86,9 @@ public class Main {
         //auth
         handler.register("POST", "/refresh", new PostRefreshTransaction(jdbi, 60 * 60, Main.key));//Возможно сделать POST-командой
         handler.register("POST", "/login", new PostLoginTransaction(jdbi,60 * 60 * 24));
-        handler.register("POST", "/register", new PostRegisterTransaction(60 * 60 * 24, "name", "password", "role", jdbi));
+        handler.register("POST", "/register", new PostAdminRegisterTransaction(60 * 60 * 24, "name", "email", "password", "role", jdbi));
+        handler.register("POST", "/register/create", new PostRegisterCreateTransaction("name", "email", "password", 60 * 2, 60 * 15, jdbi, transport, mailName, mailFrom, templator));
+        handler.register("POST", "/register/confirm", new PostRegisterConfirmTransaction("email", "code", Role.CLIENT, 60 * 60 * 24, jdbi));
 
         //test - debug
         handler.register("GET", "/create/{id}/{role}/{delay}", new GetSessionKey(jdbi));

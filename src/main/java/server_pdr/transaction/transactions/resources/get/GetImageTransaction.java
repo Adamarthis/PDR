@@ -8,7 +8,7 @@ import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.FileNameCheck;
 import server_pdr.transaction.check.AccessLevelCheck;
-import server_pdr.transaction.check.JwtAccessCheck;
+import server_pdr.transaction.check.auth.JwtAccessCheck;
 import server_pdr.utils.http.*;
 
 import java.util.HashMap;

@@ -1,4 +1,4 @@
-package server_pdr.transaction.check;
+package server_pdr.transaction.check.auth;
 
 import io.jsonwebtoken.*;
 import server_pdr.database.dto.SessionDto;

@@ -3,7 +3,7 @@ package server_pdr.database.entity;
 public class Answer {
     private int id, qid;
     private String text;
-    private boolean is_correct;
+    private boolean isCorrect;
 
     public Answer() {
 
@@ -12,14 +12,14 @@ public class Answer {
     public Answer(int qid, String text, boolean is_correct) {
         this.qid = qid;
         this.text = text;
-        this.is_correct = is_correct;
+        this.isCorrect = is_correct;
     }
 
     public Answer(int id, int qid, String text, boolean is_correct) {
         this.id = id;
         this.qid = qid;
         this.text = text;
-        this.is_correct = is_correct;
+        this.isCorrect = is_correct;
     }
 
     public int getId() {
@@ -46,12 +46,12 @@ public class Answer {
         this.text = text;
     }
 
-    public boolean isIs_correct() {
-        return is_correct;
+    public boolean getIsCorrect() {
+        return isCorrect;
     }
 
-    public void setIs_correct(boolean is_correct) {
-        this.is_correct = is_correct;
+    public void setIsCorrect(boolean correct) {
+        this.isCorrect = correct;
     }
 
     @Override
@@ -61,7 +61,7 @@ public class Answer {
                 "id: " + id +
                 ", qid: " + qid +
                 ", text: " + text +
-                ", is_correct: " + is_correct +
+                ", is_correct: " + isCorrect +
                 "]";
     }
 }

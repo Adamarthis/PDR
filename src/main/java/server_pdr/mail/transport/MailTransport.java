@@ -3,9 +3,11 @@ package server_pdr.mail.transport;
 import jakarta.mail.*;
 
 public class MailTransport implements IMailTransport {
+    private final Session session;
     private final Transport transport;
 
     public MailTransport(Session session, String protocol) throws NoSuchProviderException {
+        this.session = session;
         this.transport = session.getTransport(protocol);
     }
 
@@ -30,6 +32,11 @@ public class MailTransport implements IMailTransport {
         }
 
         this.transport.sendMessage(message, message.getAllRecipients());
+    }
+
+    @Override
+    public Session getSession() {
+        return this.session;
     }
 
     @Override

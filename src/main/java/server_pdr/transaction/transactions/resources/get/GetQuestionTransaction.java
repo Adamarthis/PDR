@@ -10,8 +10,8 @@ import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.AccessLevelCheck;
-import server_pdr.transaction.check.IntegerValidator;
-import server_pdr.transaction.check.JwtAccessCheck;
+import server_pdr.transaction.check.validation.IntegerValidator;
+import server_pdr.transaction.check.auth.JwtAccessCheck;
 import server_pdr.utils.http.*;
 import server_pdr.utils.json.JsonUtils;
 
