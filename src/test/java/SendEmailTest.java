@@ -12,7 +12,6 @@ import server_pdr.utils.http.ContentType;
 import server_pdr.utils.mail.MailSessionUtils;
 
 import java.io.UnsupportedEncodingException;
-import java.time.Instant;
 import java.util.Properties;
 
 public class SendEmailTest {
@@ -25,7 +24,7 @@ public class SendEmailTest {
 
         Session session = MailSessionUtils.auth(properties, from, password);
 
-        ConfirmEmailTemplate template = new ConfirmEmailTemplate("Adam Kovalchuk", "https://www.donnu.edu.ua/uk/", Instant.now());
+        ConfirmEmailTemplate template = new ConfirmEmailTemplate("bot1_daun", "123456");
 
         MessageBuilder builder = new MessageBuilder(session);
 
@@ -35,7 +34,7 @@ public class SendEmailTest {
             transport.send(builder
                     .setFrom(from, name)
                     .setRecipients("ivankapkan2007@gmail.com")//adam.kovalchuk228@gmail.com
-                    .setSubject("Привет")
+                    .setSubject("Email verification")
                     .setContent(templator.parse(template), ContentType.HTML)
                     .build());
         } catch (MessagingException | UnsupportedEncodingException e) {

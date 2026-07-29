@@ -72,13 +72,14 @@ public class PostRegisterConfirmTransaction extends AbstractTransaction {
         else { //code is incorrect (ТУТ ВОЗМОЖНО ОШИБКА ВЫВОДА КОЛ-ВА ПОПЫТОК ТАК-КАК Я СДЕЛАЛ ТЕСТ, И У МЕНЯ БЫЛО ВИЗУАЛЬНО 4 ПОПЫТКИ, ХОТЯ ПО ДЕФОЛТУ ИХЗ ТРИ)
             int attempts = confirmation.getAttempts();
 
-            if (attempts > 0) {//decrease
+            if (attempts > 1) {//decrease
                 jdbi.useExtension(EmailConfirmationDao.class, dao -> dao.decrease_attempts(email));
             }
             else { //0 attempts remaining, delete
                 jdbi.useExtension(EmailConfirmationDao.class, dao->dao.delete_by_email(email));
             }
-            return ErrorResponseUtils.createBadRequestResponse("Incorrect code. " + attempts + " attempts remaining", responseFactory);
+
+            return ErrorResponseUtils.createBadRequestResponse("Incorrect code. " + (attempts - 1) + " attempts remaining", responseFactory);
         }
     }
 }

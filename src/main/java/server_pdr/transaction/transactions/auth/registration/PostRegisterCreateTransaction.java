@@ -74,11 +74,10 @@ public class PostRegisterCreateTransaction extends AbstractTransaction {
         transport.send(new MessageBuilder(transport.getSession())
                         .setFrom(mailFrom, mailName)
                         .setRecipients(email)
-                        .setSubject("Confirm email")
+                        .setSubject("Email verification")
                         .setContent(templator.parse(new ConfirmEmailTemplate(
                                 name,
-                                "www.google.com/" + code,
-                                Instant.now()
+                                code
                         )), ContentType.HTML)
                         .build()
         );
