@@ -5,6 +5,7 @@ import jakarta.mail.Transport;
 import jakarta.mail.internet.MimeMessage;
 import server_pdr.configs.EmailConfig;
 import server_pdr.mail.builder.MessageBuilder;
+import server_pdr.mail.transport.MailTransport;
 import server_pdr.templator.Templator;
 import server_pdr.templator.templates.ConfirmEmailTemplate;
 import server_pdr.utils.http.ContentType;
@@ -20,7 +21,7 @@ public class SendEmailTest {
     public static void main(String[] args) {
         Properties properties = EmailConfig.getProperties();
 
-        String from = EmailConfig.getFrom(), password = EmailConfig.getPassword();
+        String from = EmailConfig.getFrom(), name = EmailConfig.getName(), password = EmailConfig.getPassword();
 
         Session session = MailSessionUtils.auth(properties, from, password);
 
@@ -28,15 +29,17 @@ public class SendEmailTest {
 
         MessageBuilder builder = new MessageBuilder(session);
 
-        try {
+        try (MailTransport transport = new MailTransport(session)) {
+            transport.connect();
+
             Message message = builder
-                    .setFrom(from, "bot1")
-                    .setRecipients(MimeMessage.RecipientType.TO, "adam.kovalchuk228@gmail.com")
+                    .setFrom(from, name)
+                    .setRecipients("ivankapkan2007@gmail.com")//adam.kovalchuk228@gmail.com
                     .setSubject("Привет")
                     .setContent(templator.parse(template), ContentType.HTML)
                     .build();
 
-            Transport.send(message);
+            transport.send(message);
         } catch (MessagingException | UnsupportedEncodingException e) {
             throw new RuntimeException(e);
         }

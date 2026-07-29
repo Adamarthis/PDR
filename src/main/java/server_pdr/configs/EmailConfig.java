@@ -20,6 +20,10 @@ public class EmailConfig {
         return ConfigUtils.resolveField(props.getProperty("server.mail.from"));
     }
 
+    public static String getName() {
+        return ConfigUtils.resolveField(props.getProperty("server.mail.name"));
+    }
+
     public static String getPassword() {
         return ConfigUtils.resolveField(props.getProperty("server.mail.password"));
     }

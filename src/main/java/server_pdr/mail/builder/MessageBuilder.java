@@ -30,8 +30,8 @@ public class MessageBuilder implements IMessageBuilder {
     }
 
     @Override
-    public IMessageBuilder setRecipients(Message.RecipientType type, String recipients) throws MessagingException {
-        this.message.setRecipients(type, InternetAddress.parse(recipients));
+    public IMessageBuilder setRecipients(String recipients) throws MessagingException {
+        this.message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipients));
 
         return this;
     }
