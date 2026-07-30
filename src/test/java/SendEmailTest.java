@@ -24,7 +24,7 @@ public class SendEmailTest {
 
         Session session = MailSessionUtils.auth(properties, from, password);
 
-        ConfirmEmailTemplate template = new ConfirmEmailTemplate("bot1_daun", "123456");
+        ConfirmEmailTemplate template = new ConfirmEmailTemplate("bot1_daun", "123456", 15);
 
         MessageBuilder builder = new MessageBuilder(session);
 
@@ -34,7 +34,7 @@ public class SendEmailTest {
             transport.send(builder
                     .setFrom(from, name)
                     .setRecipients("ivankapkan2007@gmail.com")//adam.kovalchuk228@gmail.com
-                    .setSubject("Email verification")
+                    .setSubject("Email verification 6")
                     .setContent(templator.parse(template), ContentType.HTML)
                     .build());
         } catch (MessagingException | UnsupportedEncodingException e) {

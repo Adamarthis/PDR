@@ -12,14 +12,10 @@ import server_pdr.utils.http.ErrorResponseUtils;
 import java.util.HashMap;
 
 public class EmailValidator implements Executable {
-    private final Jdbi jdbi;
-
     private final String emailField;
 
-    public EmailValidator(String emailField, Jdbi jdbi) {
+    public EmailValidator(String emailField) {
         this.emailField = emailField;
-
-        this.jdbi = jdbi;
     }
 
     @Override
@@ -28,9 +24,6 @@ public class EmailValidator implements Executable {
 
         if (!ValidationUtils.emailIsValid(email)) {
             return ErrorResponseUtils.createBadRequestResponse("Email is invalid. Email pattern: " + ValidationUtils.EMAIL_PATTERN, responseFactory);
-        }
-        if (jdbi.withExtension(ClientDao.class, dao -> dao.find_by_email(email)).isPresent()) {
-            return ErrorResponseUtils.createBadRequestResponse("Email '" + email + "' is already exists", responseFactory);
         }
 
         return null;

@@ -9,6 +9,8 @@ import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.RequiredBodyParamsCheck;
+import server_pdr.transaction.check.unique.UniqueEmailCheck;
+import server_pdr.transaction.check.unique.UniqueNameCheck;
 import server_pdr.transaction.check.validation.EmailValidator;
 import server_pdr.transaction.check.validation.NameValidator;
 import server_pdr.transaction.check.validation.PasswordValidator;
@@ -34,8 +36,13 @@ public class PostAdminRegisterTransaction extends AbstractTransaction {
         this.jdbi = jdbi;
 
         super.addCheck(new RequiredBodyParamsCheck(new String[]{nameField, emailField, passwordField, roleField}));
-        super.addCheck(new NameValidator(nameField, jdbi));
-        super.addCheck(new EmailValidator(emailField, jdbi));
+
+        super.addCheck(new NameValidator(nameField));
+        super.addCheck(new UniqueNameCheck(nameField, jdbi));
+
+        super.addCheck(new EmailValidator(emailField));
+        super.addCheck(new UniqueEmailCheck(emailField, jdbi));
+
         super.addCheck(new PasswordValidator(passwordField));
     }
 

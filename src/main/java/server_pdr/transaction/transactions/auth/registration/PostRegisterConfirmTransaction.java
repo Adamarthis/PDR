@@ -11,6 +11,7 @@ import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
 import server_pdr.transaction.AbstractTransaction;
 import server_pdr.transaction.check.RequiredBodyParamsCheck;
+import server_pdr.transaction.check.validation.EmailValidator;
 import server_pdr.utils.auth.PasswordUtils;
 import server_pdr.utils.auth.SessionUtils;
 import server_pdr.utils.http.ContentType;
@@ -60,7 +61,7 @@ public class PostRegisterConfirmTransaction extends AbstractTransaction {
         if (confirmation.getCode().equals(code)) {//code is correct
             final String name = confirmation.getName(), password = confirmation.getPassword();
 
-            long id = jdbi.withExtension(ClientDao.class, dao -> dao.insert(name, email, PasswordUtils.hash(password, 12), role));
+            long id = jdbi.withExtension(ClientDao.class, dao -> dao.insert(name, email, password, role));
 
             String sessionKey = SessionUtils.generate(id, role, expireDelay, jdbi);
 
@@ -69,7 +70,7 @@ public class PostRegisterConfirmTransaction extends AbstractTransaction {
 
             return HttpResponseUtils.createTextResponse(200, "OK", JsonUtils.toJson(new SessionKeyDto(sessionKey)), ContentType.JSON, responseFactory);
         }
-        else { //code is incorrect (ТУТ ВОЗМОЖНО ОШИБКА ВЫВОДА КОЛ-ВА ПОПЫТОК ТАК-КАК Я СДЕЛАЛ ТЕСТ, И У МЕНЯ БЫЛО ВИЗУАЛЬНО 4 ПОПЫТКИ, ХОТЯ ПО ДЕФОЛТУ ИХЗ ТРИ)
+        else { //code is incorrect
             int attempts = confirmation.getAttempts();
 
             if (attempts > 1) {//decrease

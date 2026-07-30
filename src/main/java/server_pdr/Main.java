@@ -21,6 +21,8 @@ import server_pdr.server.handler.HttpHandler;
 import server_pdr.templator.Templator;
 import server_pdr.transaction.TransactionHandler;
 import server_pdr.transaction.transactions.auth.*;
+import server_pdr.transaction.transactions.auth.login.LoginWith;
+import server_pdr.transaction.transactions.auth.login.PostLoginTransaction;
 import server_pdr.transaction.transactions.auth.registration.PostRegisterConfirmTransaction;
 import server_pdr.transaction.transactions.auth.registration.PostRegisterCreateTransaction;
 import server_pdr.transaction.transactions.resources.delete.DeleteAnswerTransaction;
@@ -85,9 +87,10 @@ public class Main {
 
         //auth
         handler.register("POST", "/refresh", new PostRefreshTransaction(jdbi, 60 * 60, Main.key));//Возможно сделать POST-командой
-        handler.register("POST", "/login", new PostLoginTransaction(jdbi,60 * 60 * 24));
+        handler.register("POST", "/login/name", new PostLoginTransaction(jdbi,60 * 60 * 24, LoginWith.NAME));
+        handler.register("POST", "/login/email", new PostLoginTransaction(jdbi,60 * 60 * 24, LoginWith.EMAIL));
         handler.register("POST", "/register", new PostAdminRegisterTransaction(60 * 60 * 24, "name", "email", "password", "role", jdbi));
-        handler.register("POST", "/register/create", new PostRegisterCreateTransaction("name", "email", "password", 60 * 2, 60 * 15, jdbi, transport, mailName, mailFrom, templator));
+        handler.register("POST", "/register/create", new PostRegisterCreateTransaction("name", "email", "password", 60 * 2, 60 * 15, 3, jdbi, transport, mailName, mailFrom, templator));
         handler.register("POST", "/register/confirm", new PostRegisterConfirmTransaction("email", "code", Role.CLIENT, 60 * 60 * 24, jdbi));
 
         //test - debug
