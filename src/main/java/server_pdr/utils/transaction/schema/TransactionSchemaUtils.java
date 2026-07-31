@@ -35,7 +35,13 @@ public class TransactionSchemaUtils {
         }
 
         for (int i = 0; i < values.length; i++) {
-            if (!StringType.similar(values[i], schema.get(i).first(), schema.get(i).second())) {
+            String value = values[i];
+
+            if (i == values.length - 1) {//last without params
+                value = value.split("\\?")[0];
+            }
+
+            if (!StringType.similar(value, schema.get(i).first(), schema.get(i).second())) {
                 return false;
             }
         }
@@ -48,10 +54,47 @@ public class TransactionSchemaUtils {
 
         for (int i = 0; i < values.length; i++) {
             if (schema.get(i).second() == StringType.PARAM) {
-                params.put(schema.get(i).first(), values[i]);
+                String value = values[i];
+
+                if (i == values.length - 1) {//last without params
+                    value = value.split("\\?")[0];
+                }
+
+                params.put(schema.get(i).first(), value);
             }
         }
 
         return params;
+    }
+
+    //footer?id=123&name=valera
+    public static void supportParams(String lastValue, HashMap<String, String> paramsTable, HashMap<String, String> redirect) {
+        String[] parts = lastValue.split("\\?");
+
+        if (parts.length != 2) {
+            return;
+        }
+
+        String paramsPart = parts[1];
+
+        String[] raw_params = paramsPart.split("&");
+
+        for (String raw_param : raw_params) {
+            String[] param_values = raw_param.split("=", 2);
+
+            if (param_values.length != 2) {
+                continue; //incorrect params syntax
+            }
+
+            String name = param_values[0], value = param_values[1];
+
+            String true_name = redirect.get(name);
+
+            if (true_name == null) {
+                continue; // unsupported param for end-point
+            }
+
+            paramsTable.put(true_name, value);
+        }
     }
 }

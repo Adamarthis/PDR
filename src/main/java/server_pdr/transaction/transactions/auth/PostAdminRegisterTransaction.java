@@ -14,6 +14,7 @@ import server_pdr.transaction.check.unique.UniqueNameCheck;
 import server_pdr.transaction.check.validation.EmailValidator;
 import server_pdr.transaction.check.validation.NameValidator;
 import server_pdr.transaction.check.validation.PasswordValidator;
+import server_pdr.transaction.check.validation.RoleValidator;
 import server_pdr.utils.auth.PasswordUtils;
 import server_pdr.utils.auth.SessionUtils;
 import server_pdr.utils.http.*;
@@ -36,6 +37,8 @@ public class PostAdminRegisterTransaction extends AbstractTransaction {
         this.jdbi = jdbi;
 
         super.addCheck(new RequiredBodyParamsCheck(new String[]{nameField, emailField, passwordField, roleField}));
+
+        super.addCheck(new RoleValidator(roleField));
 
         super.addCheck(new NameValidator(nameField));
         super.addCheck(new UniqueNameCheck(nameField, jdbi));

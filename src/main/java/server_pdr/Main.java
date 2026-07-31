@@ -20,6 +20,8 @@ import server_pdr.mail.transport.MailTransport;
 import server_pdr.server.handler.HttpHandler;
 import server_pdr.templator.Templator;
 import server_pdr.transaction.TransactionHandler;
+import server_pdr.transaction.schema.params.RedirectParam;
+import server_pdr.transaction.schema.params.SingleParam;
 import server_pdr.transaction.transactions.auth.*;
 import server_pdr.transaction.transactions.auth.login.LoginWith;
 import server_pdr.transaction.transactions.auth.login.PostLoginTransaction;
@@ -40,6 +42,8 @@ import server_pdr.transaction.transactions.resources.post.PostThemeTransaction;
 import server_pdr.transaction.transactions.resources.put.PutAnswerTransaction;
 import server_pdr.transaction.transactions.resources.put.PutQuestionTransaction;
 import server_pdr.transaction.transactions.resources.put.PutThemeTransaction;
+import server_pdr.transaction.transactions.test.TestTransaction;
+import server_pdr.utils.pathParams.RedirectMapUtils;
 import server_pdr.utils.mail.MailSessionUtils;
 
 import javax.crypto.SecretKey;
@@ -95,6 +99,7 @@ public class Main {
 
         //test - debug
         handler.register("GET", "/create/{id}/{role}/{delay}", new GetSessionKey(jdbi));
+        handler.register("GET", "/test", new TestTransaction(), RedirectMapUtils.parse(new SingleParam("name"), new RedirectParam("id", "client_id")));
 
         EventLoopGroup bossGroup = new MultiThreadIoEventLoopGroup(1, NioIoHandler.newFactory());
         EventLoopGroup workerGroup = new MultiThreadIoEventLoopGroup(NioIoHandler.newFactory());

@@ -25,6 +25,14 @@ public class TransactionHandler {
         transactionSchemas.get(method.toLowerCase()).add(new TransactionSchema(TransactionSchemaUtils.parse(url, "/"), transaction));
     }
 
+    public void register(String method, String url, ITransaction transaction, HashMap<String, String> redirect) {
+        if (!transactionSchemas.containsKey(method.toLowerCase())) {
+            transactionSchemas.put(method.toLowerCase(), new ArrayList<>());
+        }
+
+        transactionSchemas.get(method.toLowerCase()).add(new TransactionSchema(TransactionSchemaUtils.parse(url, "/"), transaction, redirect));
+    }
+
     public TransactionSchema get(String method, String url) {
         String[] values = TransactionSchemaUtils.separate(url, "/");
 
@@ -55,6 +63,7 @@ public class TransactionHandler {
         ITransaction transaction = schema.getTransaction();
 
         HashMap<String, String> params = TransactionSchemaUtils.extractParams(values, schema.getSchema());
+        TransactionSchemaUtils.supportParams(values[values.length - 1], params, schema.getRedirect()); //add params
 
         IHttpResponse response = transaction.check(request, params, responseFactory);
 
