@@ -1,5 +1,7 @@
 package server_pdr;
 
+import com.github.scribejava.apis.GoogleApi20;
+import com.github.scribejava.core.builder.ServiceBuilder;
 import io.jsonwebtoken.security.Keys;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.*;
@@ -15,6 +17,7 @@ import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.sqlobject.SqlObjectPlugin;
 import server_pdr.configs.DatabaseConfig;
 import server_pdr.configs.EmailConfig;
+import server_pdr.configs.OAuthConfig;
 import server_pdr.enums.Role;
 import server_pdr.mail.transport.MailTransport;
 import server_pdr.server.handler.HttpHandler;
@@ -25,6 +28,9 @@ import server_pdr.transaction.schema.params.SingleParam;
 import server_pdr.transaction.transactions.auth.*;
 import server_pdr.transaction.transactions.auth.login.LoginWith;
 import server_pdr.transaction.transactions.auth.login.PostLoginTransaction;
+import server_pdr.transaction.transactions.auth.oauth.GetOAuthUri;
+import server_pdr.transaction.transactions.auth.oauth.OAuthTransaction;
+import server_pdr.transaction.transactions.auth.oauth.PostOAuthLogin;
 import server_pdr.transaction.transactions.auth.registration.PostRegisterConfirmTransaction;
 import server_pdr.transaction.transactions.auth.registration.PostRegisterCreateTransaction;
 import server_pdr.transaction.transactions.resources.delete.DeleteAnswerTransaction;
@@ -90,12 +96,22 @@ public class Main {
         handler.register("DELETE", "/image/{image_path}", new DeleteImageTransaction());
 
         //auth
-        handler.register("POST", "/refresh", new PostRefreshTransaction(jdbi, 60 * 60, Main.key));//Возможно сделать POST-командой
-        handler.register("POST", "/login/name", new PostLoginTransaction(jdbi,60 * 60 * 24, LoginWith.NAME));
-        handler.register("POST", "/login/email", new PostLoginTransaction(jdbi,60 * 60 * 24, LoginWith.EMAIL));
-        handler.register("POST", "/register", new PostAdminRegisterTransaction(60 * 60 * 24, "name", "email", "password", "role", jdbi));
-        handler.register("POST", "/register/create", new PostRegisterCreateTransaction("name", "email", "password", 60 * 2, 60 * 15, 3, jdbi, transport, mailName, mailFrom, templator));
-        handler.register("POST", "/register/confirm", new PostRegisterConfirmTransaction("email", "code", Role.CLIENT, 60 * 60 * 24, jdbi));
+        handler.register("POST", "/auth/refresh", new PostRefreshTransaction(jdbi, 60 * 60, Main.key));//Возможно сделать POST-командой
+        handler.register("POST", "/auth/login/name", new PostLoginTransaction(jdbi,60 * 60 * 24, LoginWith.NAME));
+        handler.register("POST", "/auth/login/email", new PostLoginTransaction(jdbi,60 * 60 * 24, LoginWith.EMAIL));
+        handler.register("POST", "/auth/register", new PostAdminRegisterTransaction(60 * 60 * 24, "name", "email", "password", "role", jdbi));
+        handler.register("POST", "/auth/register/create", new PostRegisterCreateTransaction("name", "email", "password", 60 * 2, 60 * 15, 3, jdbi, transport, mailName, mailFrom, templator));
+        handler.register("POST", "/auth/register/confirm", new PostRegisterConfirmTransaction("email", "code", Role.CLIENT, 60 * 60 * 24, jdbi));
+
+        //oauth
+        ServiceBuilder builder = new ServiceBuilder()
+                .apiKey(OAuthConfig.getClientId())
+                .apiSecret(OAuthConfig.getClientSecret())
+                .scope(OAuthConfig.getScope());
+
+        handler.register("GET", "/oauth/google/uri", new GetOAuthUri(builder, GoogleApi20.instance(), 60 * 15, jdbi), RedirectMapUtils.parse(new SingleParam("redirect_uri")));
+        handler.register("POST", "/oauth/google/login", new PostOAuthLogin(builder, GoogleApi20.instance(), OAuthConfig.getUrl(), 60 * 60 * 24, Role.CLIENT,"code", "state", jdbi));
+        handler.register("GET", "/auth/google/callback", new OAuthTransaction(), RedirectMapUtils.parse(new SingleParam("state"), new SingleParam("code")));
 
         //test - debug
         handler.register("GET", "/create/{id}/{role}/{delay}", new GetSessionKey(jdbi));

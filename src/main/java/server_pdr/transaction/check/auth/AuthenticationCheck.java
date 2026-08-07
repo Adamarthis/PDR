@@ -59,7 +59,7 @@ public class AuthenticationCheck implements Executable {
 
         Client client = raw_client.get();
 
-        if (!PasswordUtils.check(password, client.getPassword())) {
+        if (client.getPassword().isEmpty() || !PasswordUtils.check(password, client.getPassword())) {
             return ErrorResponseUtils.createUnauthorizedResponse("Invalid " + loginWith.getName() + " or password", responseFactory); //Пароль не подходит
         }
 

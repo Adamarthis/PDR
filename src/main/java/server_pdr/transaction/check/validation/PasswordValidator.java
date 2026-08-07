@@ -1,7 +1,5 @@
 package server_pdr.transaction.check.validation;
 
-import org.jdbi.v3.core.Jdbi;
-import server_pdr.database.dao.ClientDao;
 import server_pdr.server.connector.IHttpRequest;
 import server_pdr.server.connector.IHttpResponse;
 import server_pdr.server.connector.IHttpResponseFactory;
